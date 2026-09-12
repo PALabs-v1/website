@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="public/images/arc.png" alt="PALabs website hero" width="100%" />
+  <img src="public/images/footer.png" alt="PALabs website — CTA section background" width="100%" />
 </p>
 
 This repo was split out of `PALabs-v1/AI_friend`'s `website/` directory
