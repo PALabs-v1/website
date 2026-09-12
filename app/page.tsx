@@ -166,7 +166,7 @@ export default function LandingPage() {
               Mood that changes how<br />the LLM generates words.
             </h2>
             <p className="text-sm text-black/50 mt-3 leading-relaxed">
-              Cortisol and Dopamine aren't decorative strings — they mathematically modulate LLM sampling temperature, top-p, and token ceilings in real time.
+              Cortisol and Dopamine aren&apos;t decorative strings — they mathematically modulate LLM sampling temperature, top-p, and token ceilings in real time.
             </p>
           </div>
 
@@ -220,7 +220,7 @@ export default function LandingPage() {
             <PixelIcon type="agents" size={36} />
             <div className="mt-4"><Tag>MARSH TRUST + BOWLBY ATTACHMENT</Tag></div>
             <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight leading-[1.1]">
-              Trust that's earned,<br />not scripted.
+              Trust that&apos;s earned,<br />not scripted.
             </h2>
             <p className="text-sm text-black/50 mt-3 leading-relaxed">
               Every appraisal updates benevolence, competence, and integrity independently, and attachment grows on a slower, frequency-gated curve than trust does.
@@ -256,7 +256,7 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
             <div>
               <PixelIcon type="agents" size={36} />
-              <div className="mt-4"><Tag>HOW THE BRAIN'S AGENTS COORDINATE</Tag></div>
+              <div className="mt-4"><Tag>HOW THE BRAIN&apos;S AGENTS COORDINATE</Tag></div>
               <RevealText className="mt-4 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
                 {"Separate processes,\nnot function calls."}
               </RevealText>
@@ -285,7 +285,7 @@ export default function LandingPage() {
               Studio-quality 32kHz voice,<br />cloned from 8 seconds.
             </h2>
             <p className="text-sm text-black/50 mt-3 leading-relaxed">
-              The Brain drives what gets said and how it's said; GPT-SoVITS renders it with dynamic pause-bias scaling and sub-millisecond barge-in (&lt;1ms).
+              The Brain drives what gets said and how it&apos;s said; GPT-SoVITS renders it with dynamic pause-bias scaling and sub-millisecond barge-in (&lt;1ms).
             </p>
           </div>
 
@@ -345,7 +345,7 @@ export default function LandingPage() {
         />
         <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05]">
-            No waitlist.<br />It's already yours to run.
+            No waitlist.<br />It&apos;s already yours to run.
           </h2>
           <p className="text-sm text-black/45 leading-relaxed">
             Free and open source, MIT licensed. Clone it, describe your

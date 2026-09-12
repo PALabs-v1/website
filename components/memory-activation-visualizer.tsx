@@ -106,7 +106,7 @@ export function MemoryActivationVisualizer() {
                 <Line type="monotone" dataKey="spaced" stroke="#2563eb" strokeWidth={2} dot={false} name="Spaced (spread evenly)" />
               </LineChart>
             </ResponsiveContainer>
-            <p className="text-[10px] text-black/40 mt-1">Same frequency and recency — spaced practice still wins, the literature's central spacing-effect finding.</p>
+            <p className="text-[10px] text-black/40 mt-1">Same frequency and recency — spaced practice still wins, the literature&apos;s central spacing-effect finding.</p>
           </div>
         </div>
 
@@ -153,9 +153,9 @@ export function MemoryActivationVisualizer() {
             ))}
           </div>
           <p className="text-[11px] text-black/45 mt-3 leading-relaxed">
-            Brightness is each node's live ACT-R activation. Clicking a node simulates querying it: its
+            Brightness is each node&apos;s live ACT-R activation. Clicking a node simulates querying it: its
             direct neighbors (amber ring) get a one-hop spreading-activation boost — a simplified stand-in
-            for the real system's Personalized-PageRank graph boost, not a literal port of that iterative
+            for the real system&apos;s Personalized-PageRank graph boost, not a literal port of that iterative
             algorithm.
           </p>
         </div>

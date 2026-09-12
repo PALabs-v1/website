@@ -34,7 +34,7 @@ export function RoadmapStatusCard({ title, status, description, whyNotYet }: Roa
       </div>
       <p className="text-sm text-black/60 leading-relaxed">{description}</p>
       <div className="pt-3 border-t border-black/[0.06]">
-        <span className="text-[10px] font-mono uppercase tracking-widest text-black/35 block mb-1">Why it's not shipped</span>
+        <span className="text-[10px] font-mono uppercase tracking-widest text-black/35 block mb-1">Why it&apos;s not shipped</span>
         <p className="text-xs text-black/45 leading-relaxed">{whyNotYet}</p>
       </div>
     </div>

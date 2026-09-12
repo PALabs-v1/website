@@ -54,12 +54,12 @@ export function TheoryOfMindDemo() {
           Live Simulator
         </span>
         <h3 className="text-2xl font-light tracking-tight mt-2 text-[#111]">
-          Theory of Mind: What You Know vs. What's True
+          Theory of Mind: What You Know vs. What&apos;s True
         </h3>
         <p className="text-xs text-black/45 mt-1 max-w-2xl">
           The concept tracker below runs the real, deterministic <code className="text-[11px]">update_known_concepts</code> and{" "}
           <code className="text-[11px]">extract_belief_discrepancies</code> from <code className="text-[11px]">backend/app/cognitive/tom.py</code> —
-          no LLM, just regex and dict diffing. The scripted conversation and "ground truth" are illustrative scenario data.
+          no LLM, just regex and dict diffing. The scripted conversation and &quot;ground truth&quot; are illustrative scenario data.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export function TheoryOfMindDemo() {
         <div className="lg:col-span-6 space-y-3">
           {SCRIPT.slice(0, step).map((entry, i) => (
             <div key={i} className="bg-black/[0.04] p-3 rounded-lg text-xs text-black/80 border border-black/[0.05]">
-              "{entry.line}"
+              &quot;{entry.line}&quot;
             </div>
           ))}
           <div className="flex gap-2 pt-2">

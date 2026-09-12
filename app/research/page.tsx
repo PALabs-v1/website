@@ -92,8 +92,8 @@ export default function ResearchPage() {
           <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Methodology</span>
           <p className="text-sm text-black/65 leading-relaxed">
             These are mechanisms this architecture draws structural inspiration from — not benchmarks it claims
-            to beat. Citing HippoRAG doesn't mean this system outperforms HippoRAG's own reported numbers, and
-            citing Anderson's ACT-R doesn't mean this reimplements ACT-R in full. This project's own measured
+            to beat. Citing HippoRAG doesn&apos;t mean this system outperforms HippoRAG&apos;s own reported numbers, and
+            citing Anderson&apos;s ACT-R doesn&apos;t mean this reimplements ACT-R in full. This project&apos;s own measured
             numbers live at <Link href="/benchmarks" className="underline">/benchmarks</Link>, independently
             captured against this codebase and labeled with their provenance — not derived from, or compared
             against, any paper below. Every link on this page was checked to actually resolve to the paper it
@@ -124,7 +124,7 @@ export default function ResearchPage() {
           </div>
 
           <div className="bg-[#fafaf8] p-4 rounded-xl border border-black/[0.06] text-xs text-black/60 space-y-2">
-            <p><strong>1. Phasic burst decay:</strong> phasic(t) = peak · e^(−λt), where λ = ln(2) / half-life. Cortisol's half-life is 4500s and dopamine's is 90s — deliberately asymmetric, because a fright should linger far longer than a reward's glow.</p>
+            <p><strong>1. Phasic burst decay:</strong> phasic(t) = peak · e^(−λt), where λ = ln(2) / half-life. Cortisol&apos;s half-life is 4500s and dopamine&apos;s is 90s — deliberately asymmetric, because a fright should linger far longer than a reward&apos;s glow.</p>
             <p><strong>2. Tonic + phasic split:</strong> the tonic terms are pure functions of current valence/arousal and so are perfectly anti-correlated by construction; only the phasic channels let the agent be stressed and rewarded at once.</p>
             <p><strong>3. Sampling modulation:</strong> cortisol narrows LLM temperature, dopamine widens top-p, fatigue shortens the token ceiling — see{" "}
               <Link href="/docs/concepts/endocrine-affect-system" className="underline">the endocrine docs</Link> for the exact formulas and the live simulator on{" "}
@@ -144,9 +144,9 @@ export default function ResearchPage() {
             A_i = ln(recall_count) − d · ln(hours_since_last + 1) + 1.5 · importance + 0.15 · (1 − dist_emo)
           </div>
           <p className="text-xs text-black/55 leading-relaxed">
-            Where <code>hours_since_last</code> is time elapsed since the memory's last recollection, d ≈ 0.5
+            Where <code>hours_since_last</code> is time elapsed since the memory&apos;s last recollection, d ≈ 0.5
             is the decay rate, <code>importance</code> is a stored per-memory weight, and <code>dist_emo</code>
-            is emotional distance between the memory's affect and the agent's current affect. Try the exact
+            is emotional distance between the memory&apos;s affect and the agent&apos;s current affect. Try the exact
             formula live, including massed-vs-spaced recall, on{" "}
             <Link href="/playground" className="underline">the playground</Link>.
           </p>
@@ -188,14 +188,14 @@ export default function ResearchPage() {
             </span>
           </div>
           <p className="text-sm text-black/60 leading-relaxed">
-            Humanoid platforms like Figure, Tesla Optimus, Unitree's G1, Engineered Arts' Ameca, and Kyoto's
+            Humanoid platforms like Figure, Tesla Optimus, Unitree&apos;s G1, Engineered Arts&apos; Ameca, and Kyoto&apos;s
             ERICA are named here only as industry context for the conversational-AI space this project sits
             in — their public specs and demos are vendor/lab claims, not peer-reviewed publications, and this
             project makes no benchmark comparison against them here.
           </p>
           <p className="text-xs text-black/50 leading-relaxed bg-[#fafaf8] rounded-xl border border-black/[0.06] p-3.5">
             <strong>This matters for scope, too:</strong> physical robotics body-hardware actuation is explicitly
-            <strong> not implemented</strong> in this codebase — it's realized only via fail-closed external
+            <strong> not implemented</strong> in this codebase — it&apos;s realized only via fail-closed external
             dispatcher stubs. This project is a cognitive/affect/memory architecture (the Brain) with a voice
             pipeline and appraisal-only vision input; it does not drive a physical robot body today.
           </p>
@@ -203,7 +203,7 @@ export default function ResearchPage() {
 
         {/* CTA */}
         <div className="pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <span className="text-xs text-black/40">Read the implementation details, or see this project's own measured numbers.</span>
+          <span className="text-xs text-black/40">Read the implementation details, or see this project&apos;s own measured numbers.</span>
           <div className="flex gap-4">
             <Link href="/docs/concepts/architecture-of-mind" className="text-xs font-medium text-black underline underline-offset-4">
               Architecture of Mind →

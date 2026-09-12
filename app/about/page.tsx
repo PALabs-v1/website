@@ -41,9 +41,9 @@ export default function AboutPage() {
           words — a persona compiler, an endocrine layer that measurably
           modulates how the model generates, a memory system that learns
           its own associations, and a cloned voice, all running on your own
-          hardware. It's built as an open project: the code, the reasoning
-          behind it, and the way it's governed are all public — including
-          what was tried and didn't work, in
+          hardware. It&apos;s built as an open project: the code, the reasoning
+          behind it, and the way it&apos;s governed are all public — including
+          what was tried and didn&apos;t work, in
           {" "}<Link href="/docs" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">the docs</Link>.
         </p>
 
@@ -66,9 +66,9 @@ export default function AboutPage() {
             Contributions go through a branch and a pull request against
             `main`. New tests are expected to be mutation-tested — break the
             code they cover and confirm they fail — and the full backend
-            suite plus `ruff check .` need to be green before it's done.
+            suite plus `ruff check .` need to be green before it&apos;s done.
             `.agents/CONTEXT.md`, the engineering ledger, records what was
-            actually built and measured; it's worth reading before a
+            actually built and measured; it&apos;s worth reading before a
             non-trivial change.
           </p>
           <GitHubLink href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Read the contributing guide on GitHub</GitHubLink>
@@ -91,8 +91,8 @@ export default function AboutPage() {
           <p className="text-sm text-black/50 leading-relaxed mb-3">
             No conversation leaves your hardware by default, and nothing
             here collects telemetry. If you find a vulnerability, the ask
-            is simple: don't open a public issue. Report it privately first,
-            so there's a fix out before the details are.
+            is simple: don&apos;t open a public issue. Report it privately first,
+            so there&apos;s a fix out before the details are.
           </p>
           <GitHubLink href={`${REPO_URL}/blob/main/SECURITY.md`}>Read the full security policy on GitHub</GitHubLink>
         </div>
@@ -102,8 +102,8 @@ export default function AboutPage() {
           <p className="text-sm text-black/50 leading-relaxed mb-3">
             The short version: be someone people want to collaborate with.
             Disagreements about code and design are normal and welcome;
-            personal attacks and bad-faith arguments aren't. The full
-            policy is adapted from the Contributor Covenant, and it's the
+            personal attacks and bad-faith arguments aren&apos;t. The full
+            policy is adapted from the Contributor Covenant, and it&apos;s the
             same standard for everyone — maintainers included.
           </p>
           <GitHubLink href={`${REPO_URL}/blob/main/CODE_OF_CONDUCT.md`}>Read the code of conduct on GitHub</GitHubLink>

@@ -52,8 +52,8 @@ export function MetacognitiveAbstentionDemo() {
           Metacognitive Abstention
         </h3>
         <p className="text-xs text-black/45 mt-1 max-w-2xl">
-          1:1 port of <code className="text-[11px]">backend/app/cognitive/calibration.py</code> — the model's own stated
-          confidence is never trusted directly. It's discounted by an observed Brier score and mapped to one of five
+          1:1 port of <code className="text-[11px]">backend/app/cognitive/calibration.py</code> — the model&apos;s own stated
+          confidence is never trusted directly. It&apos;s discounted by an observed Brier score and mapped to one of five
           deterministic directives.
         </p>
       </div>
@@ -65,7 +65,7 @@ export function MetacognitiveAbstentionDemo() {
             <input type="range" min={0} max={1} step={0.01} value={rawConfidence} onChange={(e) => setRawConfidence(parseFloat(e.target.value))} className="w-full accent-black h-1" />
           </div>
           <div className="p-3 rounded-lg border border-black/[0.06] bg-[#fafaf8]">
-            <label className="text-[11px] font-medium text-black/70 block mb-1.5">Query text (try mentioning "medical diagnosis")</label>
+            <label className="text-[11px] font-medium text-black/70 block mb-1.5">Query text (try mentioning &quot;medical diagnosis&quot;)</label>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -103,8 +103,8 @@ export function MetacognitiveAbstentionDemo() {
           </span>
           <p className="text-[11px] text-black/50 mb-3 leading-relaxed">
             Submit whether a prediction at the current raw confidence would have actually been right or wrong.
-            Watch the calibrated confidence above shift as the Brier score accumulates — this is what "learning
-            not to trust your own confidence in a domain" looks like as arithmetic.
+            Watch the calibrated confidence above shift as the Brier score accumulates — this is what &quot;learning
+            not to trust your own confidence in a domain&quot; looks like as arithmetic.
           </p>
           <div className="flex gap-2 mb-4">
             <button onClick={() => submitOutcome(1)} className="flex-1 px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700">

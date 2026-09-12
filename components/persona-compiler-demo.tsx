@@ -205,16 +205,16 @@ export function PersonaCompilerDemo() {
           {activeTab === "dialogue" && (
             <div className="space-y-3 text-xs flex-1 flex flex-col justify-center">
               <p className="text-[10px] text-black/40 -mt-1 mb-1">
-                Illustrative dialogue for {currentPreset.name}'s preset — written to match her character, not generated from the sliders.
+                Illustrative dialogue for {currentPreset.name}&apos;s preset — written to match her character, not generated from the sliders.
               </p>
               <div className="bg-black/[0.04] p-3 rounded-lg text-black/80 max-w-[85%] self-start border border-black/[0.05]">
                 <span className="font-mono text-[10px] uppercase text-black/40 block mb-1">You</span>
-                "{currentPreset.sampleDialogue.user}"
+                &quot;{currentPreset.sampleDialogue.user}&quot;
               </div>
 
               <div className="bg-white p-3.5 rounded-lg text-black/85 max-w-[85%] self-end border border-black/[0.08] shadow-2xs">
                 <span className="font-mono text-[10px] uppercase text-blue-600/70 block mb-1">{currentPreset.name} (Friend)</span>
-                "{currentPreset.sampleDialogue.friendResponse}"
+                &quot;{currentPreset.sampleDialogue.friendResponse}&quot;
               </div>
 
               <div className="mt-4 pt-3 border-t border-black/[0.06] text-[11px] text-black/45 flex items-center justify-between">

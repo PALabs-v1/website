@@ -149,7 +149,7 @@ function GlitchScene({ isHovered }: GlitchSceneProps) {
       geometry.dispose()
       material.dispose()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [size.width, size.height])
 
   // Keep textures in sync

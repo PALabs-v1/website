@@ -13,6 +13,8 @@ next.user-config.*
 # Common ignores
 node_modules
 .next/
+out/
+coverage/
 .DS_Store
 .vercel
 next-env.d.ts

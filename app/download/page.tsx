@@ -23,7 +23,7 @@ export default function DownloadPage() {
             Get AI Friend for Your Platform
           </h1>
           <p className="text-base text-black/50 leading-relaxed">
-            You don't need to clone the full repository to run your friend. Download the <strong>compact 4.3 MB standalone runtime bundle</strong> or run the 1-line automated installer. Fully model-agnostic, MIT licensed, and 100% local.
+            You don&apos;t need to clone the full repository to run your friend. Download the <strong>compact 4.3 MB standalone runtime bundle</strong> or run the 1-line automated installer. Fully model-agnostic, MIT licensed, and 100% local.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export default function DownloadPage() {
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Method 1 (Recommended)</span>
               <h2 className="text-2xl font-light text-[#111] mt-0.5">Automated One-Line Installer</h2>
-              <p className="text-xs text-black/50 mt-0.5">Downloads the lightweight runtime and installs the global 'friend' CLI.</p>
+              <p className="text-xs text-black/50 mt-0.5">Downloads the lightweight runtime and installs the global &apos;friend&apos; CLI.</p>
             </div>
           </div>
 
@@ -135,7 +135,7 @@ export default function DownloadPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.06] pb-4">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Tooling & Control</span>
-              <h2 className="text-2xl font-light text-[#111] mt-0.5">The Model-Agnostic 'friend' CLI</h2>
+              <h2 className="text-2xl font-light text-[#111] mt-0.5">The Model-Agnostic &apos;friend&apos; CLI</h2>
             </div>
             <span className="font-mono text-xs bg-black/[0.04] px-3 py-1 rounded-full text-black/70">
               Installed in ~/.local/bin/friend

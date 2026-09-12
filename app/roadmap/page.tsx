@@ -19,10 +19,10 @@ export default function RoadmapPage() {
           Roadmap
         </div>
         <h1 className="text-4xl sm:text-5xl font-light tracking-tight mb-6" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
-          What's not built yet.
+          What&apos;s not built yet.
         </h1>
         <p className="text-base text-black/50 leading-relaxed mb-10 max-w-2xl">
-          Everywhere else on this site, if a demo is shown, it's real and computes what it claims to.
+          Everywhere else on this site, if a demo is shown, it&apos;s real and computes what it claims to.
           This page is the opposite: things genuinely not built, stated as such, with no preview mockup
           underneath pretending otherwise.
         </p>

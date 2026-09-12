@@ -43,10 +43,10 @@ export default function PlaygroundPage() {
           </h1>
           <p className="text-sm sm:text-base text-black/50 leading-relaxed">
             Real formulas ported from the actual backend — endocrine sampling physics, the cognitive turn
-            tracer, ACT-R memory decay, the persona compiler's scoring math, Marsh trust/Bowlby attachment,
+            tracer, ACT-R memory decay, the persona compiler&apos;s scoring math, Marsh trust/Bowlby attachment,
             metacognitive calibration, and theory-of-mind concept tracking. None of these call your live
-            instance (there isn't a public one to call) — see each tab's own note for exactly what's real
-            math versus illustrative scenario data. Things that aren't built yet live on{" "}
+            instance (there isn&apos;t a public one to call) — see each tab&apos;s own note for exactly what&apos;s real
+            math versus illustrative scenario data. Things that aren&apos;t built yet live on{" "}
             <a href="/roadmap" className="underline">the roadmap page</a>, not here.
           </p>
         </div>

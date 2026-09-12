@@ -159,7 +159,7 @@ export function TrustAttachmentVisualizer() {
             </div>
           </div>
           <p className="text-[11px] text-black/45 mt-3 leading-relaxed">
-            Attachment grows slower than trust by construction: it's scaled by
+            Attachment grows slower than trust by construction: it&apos;s scaled by
             <code className="text-[10px]"> min(1, interaction_count/100)</code>, so even a friend who trusts
             you immediately still needs {state.interactionCount < 100 ? `${100 - state.interactionCount} more simulated turns` : "no more turns"} before
             that frequency term stops suppressing attachment growth.

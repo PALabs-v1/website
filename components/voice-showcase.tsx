@@ -81,7 +81,7 @@ export function VoiceShowcase() {
         <div className="lg:col-span-6 rounded-xl border border-black/[0.08] bg-[#fafaf8] p-6 flex flex-col items-center justify-center text-center space-y-4">
           <span className="font-mono text-[10px] uppercase tracking-widest text-black/35">Sample line for this register</span>
           <div className="text-sm text-black/70 font-sans italic max-w-sm">
-            "{activeVariant.sampleText}"
+            &quot;{activeVariant.sampleText}&quot;
           </div>
         </div>
 

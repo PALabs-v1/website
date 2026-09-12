@@ -80,7 +80,7 @@ export default function ShowcasePage() {
                 </div>
                 <h3 className="text-3xl font-light text-[#111]">{activePreset.name}</h3>
                 <p className="text-sm font-medium text-black/60 mt-0.5">{activePreset.relationshipRole}</p>
-                <p className="text-xs text-black/50 italic mt-2">"{activePreset.tagline}"</p>
+                <p className="text-xs text-black/50 italic mt-2">&quot;{activePreset.tagline}&quot;</p>
               </div>
 
               <div className="flex items-center gap-2 self-start md:self-auto">
@@ -127,14 +127,14 @@ export default function ShowcasePage() {
 
               <div className="bg-black/[0.03] p-3.5 rounded-lg text-xs text-black/80 max-w-[85%] border border-black/[0.04]">
                 <span className="font-mono text-[10px] text-black/40 block mb-1 uppercase">You</span>
-                "{activePreset.sampleDialogue.user}"
+                &quot;{activePreset.sampleDialogue.user}&quot;
               </div>
 
               <div className="bg-[#fafaf8] p-4 rounded-lg text-xs text-black/90 max-w-[85%] ml-auto border border-black/[0.08] shadow-2xs">
                 <span className="font-mono text-[10px] text-emerald-700/80 block mb-1 uppercase font-semibold">
                   {activePreset.name} (Friend)
                 </span>
-                "{activePreset.sampleDialogue.friendResponse}"
+                &quot;{activePreset.sampleDialogue.friendResponse}&quot;
                 <div className="mt-3 pt-2 border-t border-black/[0.06] flex flex-wrap justify-between items-center text-[10px] font-mono text-black/45">
                   <span>{activePreset.sampleDialogue.internalAffect}</span>
                   <span className="text-emerald-700 font-medium">{activePreset.sampleDialogue.frictionNote}</span>

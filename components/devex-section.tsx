@@ -122,7 +122,7 @@ export function DevExSection() {
             Get started
           </div>
           <h2 className="mt-5 text-4xl md:text-5xl font-light tracking-tight leading-[1.05]">
-            Four commands.<br />That's the whole flow.
+            Four commands.<br />That&apos;s the whole flow.
           </h2>
         </div>
 
