@@ -335,3 +335,103 @@ export const LATENCY_WATERFALL = [
   { step: "GPT-SoVITS 32kHz Synthesis", latencyMs: 160, agent: "voice-agent (Rust)", detail: "Streaming chunk synthesis with prosody trajectory & pause bias" },
   { step: "LiveKit WebRTC Transmission", latencyMs: 18, agent: "transport_agent (Python)", detail: "PCM audio frames + visemes data channel dispatch" },
 ]
+
+
+// ── Measured Brain V2 & V4 Cognitive / Continuity Gates ──────────────────────
+// Strictly observed from AI_friend ARCHITECTURE.md and docs/brain-v4/DECISION_LOG.md
+export interface BrainEvalGate {
+  gateId: string
+  phase: "Brain V2" | "Brain V4"
+  title: string
+  baselineOrBefore: string
+  measuredResult: string
+  provenance: string
+  status: "Verified"
+}
+
+export const BRAIN_EVAL_GATES: BrainEvalGate[] = [
+  {
+    gateId: "ADR-001",
+    phase: "Brain V2",
+    title: "Long-Horizon Memory Recall (hit@3)",
+    baselineOrBefore: "2–4% hit@3 on multi-turn recall prior to semantic+episodic consolidation",
+    measuredResult: "0.69 worst-case / 0.91 mean hit@3",
+    provenance: "AI_friend ARCHITECTURE.md (ADR-001 Brain V2 evaluation)",
+    status: "Verified",
+  },
+  {
+    gateId: "E7",
+    phase: "Brain V2",
+    title: "Contradiction Supersession (Obsolete Fact Rate)",
+    baselineOrBefore: "0.67 obsolete answer rate when user facts changed over time",
+    measuredResult: "0.00 obsolete answer rate across supersession suite",
+    provenance: "AI_friend ARCHITECTURE.md (E7 evaluation suite)",
+    status: "Verified",
+  },
+  {
+    gateId: "D-105-QWEN",
+    phase: "Brain V4",
+    title: "4-Gate Prompt-Discipline Harness — qwen2.5:3b",
+    baselineOrBefore: "4-gate evaluation across 240 scripted conversational turns",
+    measuredResult: "240 / 240 non-empty & schema-valid responses; 0 example-copy failures",
+    provenance: "docs/brain-v4/DECISION_LOG.md (D-105)",
+    status: "Verified",
+  },
+  {
+    gateId: "D-105-LLAMA",
+    phase: "Brain V4",
+    title: "4-Gate Prompt-Discipline Harness — llama3.2:3b",
+    baselineOrBefore: "Identical 240-turn 4-gate harness used as negative baseline",
+    measuredResult: "151 / 240 suffered verbatim prompt example-copying (motivated strict role split)",
+    provenance: "docs/brain-v4/DECISION_LOG.md (D-105 empirical failure finding)",
+    status: "Verified",
+  },
+]
+
+// ── Mind-on-a-Chip V4+ Architectural Targets (D-107, GitHub #230–#262) ───────
+// Explicitly unmeasured targets paired with planned verification gates.
+export interface MindOnAChipTarget {
+  issueRange: string
+  subsystem: string
+  plannedStack: string
+  targetMetricOrBehavior: string
+  measuredStatus: "Not yet measured — Target (#230–#262)"
+}
+
+export const MIND_ON_A_CHIP_TARGETS: MindOnAChipTarget[] = [
+  {
+    issueRange: "D-107 / #230–#235",
+    subsystem: "Unified Offline / Private Compute Fabric",
+    plannedStack: "Sealed 32–64 GB 3nm/2nm SoC + LAN/direct user GPU box (zero cloud)",
+    targetMetricOrBehavior: "Identical cognition offline or tethered to private GPU box; automatic routing",
+    measuredStatus: "Not yet measured — Target (#230–#262)",
+  },
+  {
+    issueRange: "D-107 / #233, #240",
+    subsystem: "Appraisal vs. Response Role Split",
+    plannedStack: "mmBERT-small (140M) appraisal/router + Qwen3.5-9B (Q4_K_M) / Qwen3-30B-A3B",
+    targetMetricOrBehavior: "Sub-15ms deterministic affect/intent classification decoupled from 9B/30B synthesis",
+    measuredStatus: "Not yet measured — Target (#230–#262)",
+  },
+  {
+    issueRange: "D-107 / #237, #252",
+    subsystem: "Consolidated Persistence + Multi-Person RLS",
+    plannedStack: "Single PostgreSQL + pgvector + bitemporal facts (no SQLite fallback) with app.person_id",
+    targetMetricOrBehavior: "Acid-transactional episodic/semantic/working memory + SubQ centroid/covariance lookup",
+    measuredStatus: "Not yet measured — Target (#230–#262)",
+  },
+  {
+    issueRange: "D-107 / #243, #258",
+    subsystem: "Perceptual Vision Gate & Voice Pipeline",
+    plannedStack: "24 fps native-RAM frame gate + Qwen3-VL-4B + Nemotron 3.5 ASR + Qwen3-TTS / VoxCPM2 + LS-EEND",
+    targetMetricOrBehavior: "Zero disk writes for transient frames; speaker-diarized full-duplex voice",
+    measuredStatus: "Not yet measured — Target (#230–#262)",
+  },
+  {
+    issueRange: "D-107 / #246, #247, #254",
+    subsystem: "Sleep-Cycle DoRA Plasticity & WASI/CaMeL Sandbox",
+    plannedStack: "Rolling DoRA adapters (rank 8/16, 3-gate promotion + circuit breaker) + Wasmtime/WASI",
+    targetMetricOrBehavior: "Overnight skill/preference stabilization without catastrophic forgetting or unguarded tools",
+    measuredStatus: "Not yet measured — Target (#230–#262)",
+  },
+]

@@ -39,3 +39,13 @@ python backend/scripts/export_friend.py --out my_friend_backup.tar.gz
 # Restore on a new computer
 python backend/scripts/import_friend.py --archive my_friend_backup.tar.gz --force
 ```
+
+---
+
+## Unified Offline / Private Fabric & V4+ Targets (`D-107`, `#237`–`#258`)
+
+In **D-107**, offline on-device silicon (`32–64 GB` SoC) and a LAN/direct-linked home GPU server form **one unified local-private compute fabric** with zero internet dependency. The active Mind-on-a-Chip engineering backlog (`#230`–`#262`, not yet shipped in runtime builds) further strengthens isolation:
+
+- **Single-Store RLS (`#237`, `#252`):** Consolidates memory/affect persistence into `PostgreSQL + pgvector` (removing SQLite fallback) with strict `app.person_id` Row-Level Security and Shamir user-held key custody.
+- **Zero-Disk Vision (`#243`):** A `24 fps` transient perceptual frame ring buffer lives strictly in native RAM and never writes camera frames to disk.
+- **Sandboxed Execution (`#254`, `#258`):** All external tools run inside `Wasmtime/WASI` + `CaMeL` data-taint barriers, paired with a hardware-wired microphone mute LED on reference silicon.

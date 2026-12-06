@@ -2,6 +2,8 @@
 
 A production-hardened engineering guide for configuring an on-premises dedicated Ubuntu machine with an NVIDIA GPU for continuous, low-latency AI compute, LLM serving, and real-time voice synthesis.
 
+> **Unified Offline & Private Fabric (`D-107`):** Under the Brain V4+ / Mind-on-a-Chip architecture, an offline sealed SoC (`32–64 GB`) and this LAN/direct-linked private GPU server operate as **one unified local-private compute fabric** — never separate cloud modes. Both operate identically offline or online and transparently unlock heavier generation targets such as `Qwen3-30B-A3B-Instruct-2507` when tethered.
+
 ---
 
 ## 🧭 The 5-Tier Configuration Hierarchy

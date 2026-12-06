@@ -39,12 +39,14 @@ export default function AboutPage() {
         <p className="text-base text-black/50 leading-relaxed">
           AI Friend is a local-first AI companion you describe in your own
           words — a persona compiler, an endocrine layer that measurably
-          modulates how the model generates, a memory system that learns
-          its own associations, and a cloned voice, all running on your own
-          hardware. It&apos;s built as an open project: the code, the reasoning
-          behind it, and the way it&apos;s governed are all public — including
-          what was tried and didn&apos;t work, in
-          {" "}<Link href="/docs" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">the docs</Link>.
+          modulates how the model generates, a bitemporal &amp; ACT-R memory
+          system, and a self-hosted voice pipeline, all operating on a unified
+          offline/private compute fabric (local SoC and optional LAN-linked GPU
+          box, zero cloud required). It&apos;s built as an open project: the
+          verified evals, locked Brain V4 decisions (`D-101`–`D-108`), and the{" "}
+          <Link href="/research/mind-on-a-chip" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">Mind-on-a-Chip technical report</Link>{" "}
+          live openly alongside{" "}
+          <Link href="/docs" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">the docs</Link>.
         </p>
 
         <div className="mt-16 border-t border-black/[0.06] pt-10">

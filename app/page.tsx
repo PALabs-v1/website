@@ -106,7 +106,7 @@ export default function LandingPage() {
           </h1>
 
           <p
-            className="text-sm sm:text-base md:text-lg text-black/50 max-w-xl mb-4 sm:mb-6 md:mb-8 leading-relaxed [@media(max-height:480px)]:line-clamp-2"
+            className="text-sm sm:text-base md:text-lg text-black/55 max-w-2xl mb-4 sm:mb-6 md:mb-8 leading-relaxed [@media(max-height:480px)]:line-clamp-2"
             style={{
               opacity: heroReady ? 1 : 0,
               filter: heroReady ? "blur(0px)" : "blur(16px)",
@@ -114,20 +114,25 @@ export default function LandingPage() {
               transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1) 120ms, filter 0.8s cubic-bezier(0.16,1,0.3,1) 120ms, transform 0.8s cubic-bezier(0.16,1,0.3,1) 120ms",
             }}
           >
-            Describe them in your own words. They remember who you are through
-            ACT-R-scored recall, build trust and attachment through real appraisal
-            math, and reason through a 7-stage cognitive loop before answering in a
-            cloned voice you gave them — running entirely on your own hardware,
-            100% local, MIT licensed.
+            Describe them in your own words. A Brain-first local cognitive architecture —
+            ACT-R &amp; bitemporal memory, tonic/phasic endocrine modulation, and a 7-stage
+            deliberation loop — built to run identically across offline silicon and your
+            private GPU box, 100% local and MIT licensed.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 mb-3 sm:mb-4 md:mb-6">
             <Link
-              href="/playground"
+              href="/research/mind-on-a-chip"
               className="px-6 py-3 rounded-xl bg-[#111] text-white text-xs tracking-wider font-medium hover:bg-[#333] transition-all shadow-sm flex items-center gap-2"
             >
-              <span>EXPLORE PLAYGROUND</span>
+              <span>TECHNICAL REPORT</span>
               <span>→</span>
+            </Link>
+            <Link
+              href="/playground"
+              className="px-6 py-3 rounded-xl bg-white border border-black/10 text-xs tracking-wider font-medium text-black/75 hover:bg-[#fafaf8] transition-all"
+            >
+              LIVE PLAYGROUND
             </Link>
             <Link
               href="/docs/getting-started/installation"
@@ -149,9 +154,56 @@ export default function LandingPage() {
               optional row is what gets dropped, rather than the heading
               overflowing under the fixed nav to make room for it. */}
           <div className="flex flex-wrap gap-2 [@media(max-height:480px)]:hidden">
-            {["100% Local-First", "MIT Licensed", "ACT-R Memory Decay", "Tonic/Phasic Endocrine", "NATS JetStream Mesh"].map((label) => (
+            {["Unified Offline/Private Fabric", "MIT Licensed", "ACT-R + Bitemporal Memory", "Tonic/Phasic Endocrine", "NATS JetStream Mesh"].map((label) => (
               <Tag key={label}>{label}</Tag>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── ARCHITECTURE CONTRACT STRIP: VERIFIED V4 VS TARGET V4+ ───────── */}
+      <section className="py-12 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-white/60">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono">
+              <span className="uppercase tracking-widest text-black/45">Brain V2 / V4 · Measured</span>
+              <span className="text-emerald-700 font-semibold">● VERIFIED</span>
+            </div>
+            <div className="text-base font-medium text-[#111]">Empirical Continuity &amp; Discipline</div>
+            <p className="text-xs text-black/55 leading-relaxed">
+              ADR-001 lifted recall from 2–4% to 0.69 worst / 0.91 mean hit@3. E7 cut obsolete fact rate 0.67 → 0.00. D-105 verified qwen2.5:3b 240/240 cleanly (vs. llama3.2:3b 151/240 example copy).
+            </p>
+            <Link href="/benchmarks" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
+              View all measurements →
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono">
+              <span className="uppercase tracking-widest text-black/45">D-107 Fabric · Target</span>
+              <span className="text-amber-800 font-semibold">NOT YET MEASURED</span>
+            </div>
+            <div className="text-base font-medium text-[#111]">Offline Silicon = Private Server</div>
+            <p className="text-xs text-black/55 leading-relaxed">
+              Sealed 32–64 GB 3nm/2nm SoC and LAN-linked user GPU box act as one unified local-private compute fabric: mmBERT-small (140M) appraisal + Qwen3.5-9B / Qwen3-30B-A3B synthesis.
+            </p>
+            <Link href="/research/mind-on-a-chip" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
+              Read D-107 spec →
+            </Link>
+          </div>
+
+          <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
+            <div className="flex items-center justify-between text-[10px] font-mono">
+              <span className="uppercase tracking-widest text-black/45">Epics #230–#262 · Roadmap</span>
+              <span className="text-amber-800 font-semibold">NOT YET MEASURED</span>
+            </div>
+            <div className="text-base font-medium text-[#111]">Postgres Spine, 24 fps Gate &amp; DoRA</div>
+            <p className="text-xs text-black/55 leading-relaxed">
+              Consolidating storage into single Postgres + pgvector (app.person_id RLS), 24 fps RAM-only vision gate, Wasmtime/WASI + CaMeL sandbox, and circuit-broken rolling DoRA sleep consolidation.
+            </p>
+            <Link href="/roadmap" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
+              Track open epics →
+            </Link>
           </div>
         </div>
       </section>

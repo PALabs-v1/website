@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import {
@@ -9,6 +10,8 @@ import {
   LATENCY_WATERFALL,
   CONTAINER_FOOTPRINTS,
   REAL_MICRO_BENCHMARKS,
+  BRAIN_EVAL_GATES,
+  MIND_ON_A_CHIP_TARGETS,
 } from "@/lib/benchmark-data"
 
 export default function BenchmarksPage() {
@@ -238,6 +241,95 @@ export default function BenchmarksPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Section 6: Measured Cognitive & Continuity Eval Gates (Brain V2 / V4) */}
+        <section className="space-y-6">
+          <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Brain V2 &amp; V4 Evaluations</span>
+              <h2 className="text-2xl font-light text-[#111] mt-1">Cognitive Continuity &amp; Prompt-Discipline Gates</h2>
+              <p className="text-xs text-black/50 mt-1">
+                Empirical retrieval, contradiction supersession, and 4-gate discipline runs from ARCHITECTURE.md and DECISION_LOG.md.
+              </p>
+            </div>
+            <Link href="/research/mind-on-a-chip" className="text-xs font-medium text-black underline underline-offset-4 whitespace-nowrap">
+              Technical Report →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {BRAIN_EVAL_GATES.map((gate) => (
+              <div key={gate.gateId} className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-3 shadow-2xs">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-black/[0.04] text-black/70 font-semibold">
+                      {gate.gateId}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase text-black/40">{gate.phase}</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-emerald-700 font-medium">● {gate.status.toUpperCase()}</span>
+                </div>
+                <h3 className="text-base font-medium text-[#111]">{gate.title}</h3>
+                <div className="rounded-xl bg-[#fafaf8] border border-black/[0.05] p-3.5 space-y-1.5 text-xs">
+                  <div className="text-black/45">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-black/40 block">Before / Harness Baseline</span>
+                    {gate.baselineOrBefore}
+                  </div>
+                  <div className="text-black/85 pt-1 border-t border-black/[0.05]">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700 block">Measured Result</span>
+                    <span className="font-medium">{gate.measuredResult}</span>
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-black/40">Provenance: {gate.provenance}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Section 7: Mind-on-a-Chip V4+ Targets (Unmeasured — #230–#262) */}
+        <section className="space-y-6">
+          <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">D-107 Architecture Backlog (#230–#262)</span>
+              <h2 className="text-2xl font-light text-[#111] mt-1">Mind-on-a-Chip V4+ Engineering Targets</h2>
+              <p className="text-xs text-black/50 mt-1">
+                Explicitly unmeasured architecture specs in active engineering — listed cleanly apart from verified runs.
+              </p>
+            </div>
+            <span className="font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-semibold whitespace-nowrap">
+              Not Yet Measured
+            </span>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-black/[0.08] bg-white shadow-xs">
+            <table className="w-full text-left text-xs font-sans">
+              <thead className="bg-[#fafaf8] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/40 tracking-wider">
+                <tr>
+                  <th className="p-4">Spec / Issues</th>
+                  <th className="p-4">Subsystem</th>
+                  <th className="p-4">Planned Stack</th>
+                  <th className="p-4">Design Objective</th>
+                  <th className="p-4">Measurement Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.04] text-black/70">
+                {MIND_ON_A_CHIP_TARGETS.map((item) => (
+                  <tr key={item.issueRange} className="hover:bg-[#fafaf8] transition-colors">
+                    <td className="p-4 font-mono text-[11px] text-black/60 whitespace-nowrap">{item.issueRange}</td>
+                    <td className="p-4 font-medium text-black/90">{item.subsystem}</td>
+                    <td className="p-4 font-mono text-[11px] text-black/65">{item.plannedStack}</td>
+                    <td className="p-4 text-black/60">{item.targetMetricOrBehavior}</td>
+                    <td className="p-4">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200 whitespace-nowrap">
+                        {item.measuredStatus}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       </main>
