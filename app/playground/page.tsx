@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { PersonaCompilerDemo } from "@/components/persona-compiler-demo"
@@ -68,6 +69,24 @@ export default function PlaygroundPage() {
         </div>
 
         <div className="space-y-8">
+          <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-black/60">
+            <span>
+              Backend source mapping:{" "}
+              <span className="text-black/85 font-semibold">
+                {activeTab === "endocrine" && "backend/app/cognitive/action.py · appraisal.py"}
+                {activeTab === "turn" && "backend/app/cognitive/pipeline.py (7 stages; V4+ adds mmBERT-small + 24 fps RAM gate)"}
+                {activeTab === "memory" && "backend/app/state/memory_store.py (V4 ACT-R -> V4+ Postgres/pgvector + SubQ bitemporal #237)"}
+                {activeTab === "persona" && "backend/app/persona/profile.py · compiler.py (Tier 0/1/2 boundaries)"}
+                {activeTab === "trust" && "backend/app/state/agent_state.py (Marsh trust & Bowlby attachment)"}
+                {activeTab === "metacognition" && "backend/app/cognitive/calibration.py (Brier-discounted abstention)"}
+                {activeTab === "tom" && "backend/app/cognitive/behavior_contracts.py (belief tracking)"}
+                {activeTab === "voice" && "backend/crates/voice-agent (Rust PCM prosody; V4+ targets Qwen3-TTS / VoxCPM2 / LS-EEND)"}
+              </span>
+            </span>
+            <Link href="/research/mind-on-a-chip" className="underline text-black/80 hover:text-black">
+              Mind-on-a-Chip Spec →
+            </Link>
+          </div>
           {activeTab === "endocrine" && <EndocrineSimulator />}
           {activeTab === "turn" && <CognitiveTurnFlow />}
           {activeTab === "memory" && <MemoryActivationVisualizer />}

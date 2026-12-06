@@ -385,6 +385,26 @@ export const RESEARCH_CITATIONS: ResearchCitation[] = [
     pillar: "lifespan-development",
     relevance: "Psychosocial development-stage theory, background for framing a companion relationship as something that deepens over a real timeline rather than resetting each session.",
   },
+  {
+    id: "liu-et-al-2024-dora",
+    authors: "Liu, S.-Y., Wang, C.-Y., Yin, H., Molchanov, P., Wang, Y.-C. F., Cheng, K.-T. & Chen, M.-H.",
+    year: 2024,
+    title: "DoRA: Weight-Decomposed Low-Rank Adaptation",
+    venue: "Proceedings of ICML / arXiv:2402.09353",
+    link: "https://arxiv.org/abs/2402.09353",
+    pillar: "lifespan-development",
+    relevance: "Weight-decomposed magnitude/direction adaptation backing the planned V4+ circuit-broken rolling sleep plasticity layer (#246–#247).",
+  },
+  {
+    id: "debenedetti-et-al-2025-camel",
+    authors: "Debenedetti, E. et al.",
+    year: 2025,
+    title: "Defeating Prompt Injections by Design (CaMeL)",
+    venue: "arXiv preprint arXiv:2503.18813",
+    link: "https://arxiv.org/abs/2503.18813",
+    pillar: "edge-middleware",
+    relevance: "Control-flow and data-taint capability separation paired with Wasmtime/WASI in V4+ (#254) so untrusted data never triggers privileged side effects.",
+  },
 ]
 
 export const PILLAR_LABELS: Record<ResearchPillar, string> = {
@@ -402,3 +422,49 @@ export const PILLAR_ORDER: ResearchPillar[] = [
   "edge-middleware",
   "lifespan-development",
 ]
+
+
+export const IEEE_PROOF_OF_WORK = {
+  role: "Published Peer-Reviewed Proof of Work (Superseded by Brain V4 & V4+)",
+  title:
+    "A Novel Framework for Improved Cognitive, Emotional, and Vocal Interaction in Conversational Humanoid Robots Assisted by Hybrid Neuromodulatory Network Architecture",
+  authors: ["A. Saha", "S. Batra", "E. Dey"],
+  venue: "2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI)",
+  location: "Coimbatore, India",
+  dates: "1-3 Sept. 2026",
+  pages: "975-982",
+  doi: "10.1109/ICoICI69824.2026.11723498",
+  url: "https://ieeexplore.ieee.org/document/11723498/",
+  ieeeCitation:
+    'A. Saha, S. Batra and E. Dey, "A Novel Framework for Improved Cognitive, Emotional, and Vocal Interaction in Conversational Humanoid Robots Assisted by Hybrid Neuromodulatory Network Architecture," 2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI), Coimbatore, India, 2026, pp. 975-982, doi: 10.1109/ICoICI69824.2026.11723498.',
+  bibtex: `@INPROCEEDINGS{11723498,
+  author={Saha, Aniket and Batra, Salil and Dey, Esha},
+  booktitle={2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI)}, 
+  title={A Novel Framework for Improved Cognitive, Emotional, and Vocal Interaction in Conversational Humanoid Robots Assisted by Hybrid Neuromodulatory Network Architecture}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={975-982},
+  keywords={Modeling;Memory;Turning;Printing;Tagging;Large language models;Humanoid robots;Timing;Pipelines;Arrays;Conversational Humanoid Robots;Cognitive Architectures;Emotional Interaction;Vocal Interaction;Hybrid Neuromodulatory Networks},
+  doi={10.1109/ICoICI69824.2026.11723498}}`,
+  ris: `TY  - CONF
+TI  - A Novel Framework for Improved Cognitive, Emotional, and Vocal Interaction in Conversational Humanoid Robots Assisted by Hybrid Neuromodulatory Network Architecture
+T2  - 2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI)
+SP  - 975
+EP  - 982
+AU  - A. Saha
+AU  - S. Batra
+AU  - E. Dey
+PY  - 2026
+DO  - 10.1109/ICoICI69824.2026.11723498
+JO  - 2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI)
+Y1  - 1-3 Sept. 2026
+ER  - `,
+  evolutionSummary:
+    "Published as early peer-reviewed proof of work for the dual-layer Rust/Python HNNA prototype. Since publication, Brain V4 (D-101..D-108) and the locked Mind-on-a-Chip V4+ blueprint (D-107, #230–#262) substantially superseded that baseline: replacing Llama 3.2 3B after D-105 exposed 151/240 example-copy failures (now qwen2.5:3b verified / mmBERT-small + Qwen3.5-9B targets), consolidating 4 fragmented stores into PostgreSQL + pgvector + bitemporal RLS (#237), upgrading sleep plasticity to circuit-broken rolling DoRA (#246), and unifying offline SoC + LAN private GPU boxes into one fabric.",
+} as const

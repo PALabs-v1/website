@@ -70,7 +70,20 @@ export function DocsSidebar() {
                     >
                       <div className="flex items-center justify-between gap-1 leading-snug">
                         <span className="truncate">{page.title}</span>
-                        {page.comingSoon && (
+                        {page.status && (
+                          <span
+                            className={`text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded shrink-0 ${
+                              page.status === "V4+"
+                                ? "bg-amber-100 text-amber-900"
+                                : page.status === "PoW"
+                                  ? "bg-black/[0.06] text-black/60"
+                                  : "bg-emerald-50 text-emerald-800"
+                            }`}
+                          >
+                            {page.status}
+                          </span>
+                        )}
+                        {page.comingSoon && !page.status && (
                           <span className="text-[8px] font-mono uppercase tracking-wider px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 shrink-0">
                             SOON
                           </span>

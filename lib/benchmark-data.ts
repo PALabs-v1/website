@@ -435,3 +435,41 @@ export const MIND_ON_A_CHIP_TARGETS: MindOnAChipTarget[] = [
     measuredStatus: "Not yet measured — Target (#230–#262)",
   },
 ]
+
+
+// ── Historical Proof-of-Work Origin (IEEE ICoICI-2026 HNNA Paper) ────────────
+// Strictly historical academic proof of work (DOI: 10.1109/ICoICI69824.2026.11723498).
+// Superseded by Brain V4 (D-101..D-108) and Mind-on-a-Chip V4+ (D-107, #230-#262).
+export interface ProofOfWorkMetric {
+  metric: string
+  publishedValue: string
+  scopeAndCaveat: string
+  whatChangedSince: string
+}
+
+export const HNNA_PROOF_OF_WORK_METRICS: ProofOfWorkMetric[] = [
+  {
+    metric: "Edge Pipeline & IPC Latency (Table II)",
+    publishedValue: "1.92 ms IPC / 5.44 ms optimized (9.56 ms buffered, 0.99 W orchestrator)",
+    scopeAndCaveat: "Excludes GPU/NPU LLM inference & audio synthesis; single-user prototype.",
+    whatChangedSince: "Rust ODE (0.0005 ms) and VAD (0.0081 ms) verified standalone; V4+ routes across unified SoC + LAN GPU box.",
+  },
+  {
+    metric: "100k-Memory Recall@5 & Latency (Fig. 5 / Table I)",
+    publishedValue: "87.5% Rec@5 at 1.07 ms (3-hop cached graph 0.197 ms)",
+    scopeAndCaveat: "Static 100,000-memory corpus in v1 HNNA simulation; third-party baselines calibrated from literature (§III.E).",
+    whatChangedSince: "Evolved through Brain V2 (ADR-001 0.69 worst / 0.91 mean hit@3, E7 0.00 obsolete) toward V4+ Postgres/pgvector bitemporal + SubQ.",
+  },
+  {
+    metric: "Theory of Mind MAE (Table III / Fig. 4)",
+    publishedValue: "0.032 valence MAE / 0.041 arousal MAE across 1,000 scenarios",
+    scopeAndCaveat: "Single-session HNNA v1 prototype; no component-wise ablation isolated (§IV.E).",
+    whatChangedSince: "Replaced ad-hoc appraisal with Brier-calibrated metacognition & D-105 strict role-split discipline.",
+  },
+  {
+    metric: "Speculative Barge-In & Intent Routing",
+    publishedValue: "103.9 ms semantic stop latency (93.0% F1 94.8%); 162.79 ms intent (85.7% acc)",
+    scopeAndCaveat: "Evaluated with Whisper / Llama 3.2 3B v1 baseline (§III.E).",
+    whatChangedSince: "D-105 exposed 151/240 example-copy failures on llama3.2:3b -> qwen2.5:3b (240/240) -> mmBERT-small (140M) + Qwen3.5-9B targets.",
+  },
+]

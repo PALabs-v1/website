@@ -136,3 +136,45 @@ export const COMPARISON_DATA: ComparisonRow[] = [
     category: "Architecture",
   },
 ]
+
+
+// ── Internal Architecture Evolution (Proof of Work -> Brain V4 -> V4+ Target) ─
+export interface ArchitectureEvolutionRow {
+  layer: string
+  publishedPaperHnna: string
+  shippedBrainV4: string
+  mindOnAChipTarget: string
+}
+
+export const ARCHITECTURE_EVOLUTION: ArchitectureEvolutionRow[] = [
+  {
+    layer: "Compute Fabric",
+    publishedPaperHnna: "Single edge robotics node (0.99 W orchestrator + local Llama 3.2 3B)",
+    shippedBrainV4: "Local workstation / Mac / GPU host over loopback NATS JetStream mesh",
+    mindOnAChipTarget: "D-107 Unified Offline/Private Fabric: sealed 32–64 GB SoC + LAN/direct GPU box (zero cloud)",
+  },
+  {
+    layer: "Appraisal & Synthesis Models",
+    publishedPaperHnna: "Llama 3.2 3B for both reflexive & deliberative paths (§III.E)",
+    shippedBrainV4: "D-105 empirical pivot: qwen2.5:3b passed 240/240 (llama3.2:3b copied examples in 151/240 turns)",
+    mindOnAChipTarget: "mmBERT-small (140M encoder) appraisal/router + Qwen3.5-9B (Q4_K_M) / Qwen3-30B-A3B",
+  },
+  {
+    layer: "Memory & Persistence Spine",
+    publishedPaperHnna: "4 fragmented tiers: Redis + SQLite logs + Qdrant (MRL) + Neo4j (PPR)",
+    shippedBrainV4: "ACT-R + graph/vector consolidation passing ADR-001 (0.91 mean hit@3) & E7 (0.00 obsolete)",
+    mindOnAChipTarget: "#237 Single PostgreSQL + pgvector + bitemporal + SubQ centroid/covariance + app.person_id RLS (no SQLite)",
+  },
+  {
+    layer: "Vision & Speech Pipeline",
+    publishedPaperHnna: "Gaze/landmark ToM + whisper.cpp dual-tier + TTS crossfade (§III.B/D)",
+    shippedBrainV4: "SenseVoice + whisper.cpp + GPT-SoVITS 32kHz + appraisal-only vision stub",
+    mindOnAChipTarget: "#241–#243: 24 fps native-RAM perceptual gate + Qwen3-VL-4B, Nemotron 3.5 ASR, Qwen3-TTS/VoxCPM2, LS-EEND",
+  },
+  {
+    layer: "Sleep Plasticity & Safety",
+    publishedPaperHnna: "QLoRA Eq. (19) unexercised in v1 experiments; clamped affect modulation",
+    shippedBrainV4: "Tier 0 immutable floor + NATS RBAC + Brier metacognitive abstention",
+    mindOnAChipTarget: "#246–#258: Circuit-broken rolling DoRA adapters (3-gate check) + Wasmtime/WASI + CaMeL + mute LED + Shamir custody",
+  },
+]

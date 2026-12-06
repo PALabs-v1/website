@@ -34,3 +34,11 @@ graph LR
 ## Multimodal Grounding
 
 Visual appraisals are wrapped in delimited metadata blocks in the cognitive context window, allowing the agent to naturally comment on what you are doing (e.g., *"That's a tricky Rust compiler error in line 42"*).
+
+---
+
+## Mind-on-a-Chip V4+ Perceptual Gate (`#243`, Target)
+
+In Brain V4+, the periodic JPEG polling path upgrades to a **24 fps transient frame ring buffer held exclusively in native RAM** (strictly zero disk writes) backed by `Qwen3-VL-4B-Instruct`:
+* Raw camera frames expire immediately in volatile RAM after salience evaluation.
+* Only compact semantic scene descriptors pass downstream into bitemporal memory under `app.person_id` Row-Level Security.

@@ -46,3 +46,11 @@ Voice synthesis is powered by a dedicated self-hosted **GPT-SoVITS** engine emit
 
 * `transport_agent` forwards viseme packets over LiveKit WebRTC data channels.
 * The frontend web client renders a pulsing aura in `AssistantCircle.jsx` that pulses in synchronization with actual speech acoustics.
+
+---
+
+## Mind-on-a-Chip V4+ Acoustic Upgrades (`#241–#242`, Target)
+
+Planned upgrades replace monolithic STT/TTS adapters inside the unified offline/private fabric:
+* **ASR & Diarization (`#241`):** `Nemotron 3.5 ASR 0.6B` / `Qwen3-ASR` paired with **LS-EEND** (or `Nemotron 3 Diarization` / `pyannote Community-1`) for household multi-speaker attribution under `app.person_id` RLS.
+* **Expressive Speech (`#242`):** `Qwen3-TTS-12Hz` (`0.6B` / `1.7B`) and `VoxCPM2`, keeping zero cloud speech fallback and full Rust buffer control.

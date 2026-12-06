@@ -4,14 +4,17 @@ import { DOCS_NAV } from "@/lib/docs-nav"
 
 export const metadata: Metadata = {
   title: "Docs — PALabs",
-  description: "Installation, quickstart, architecture, privacy, and troubleshooting for AI Friend.",
+  description: "Cognitive architecture specifications, Brain V4 runtime contracts, Mind-on-a-Chip V4+ design docs, API specs, and evaluation harnesses.",
 }
 
 const SECTION_BLURBS: Record<string, string> = {
-  "Getting Started": "One-command install and the four commands that get you talking to your friend.",
-  "Concepts": "The mesh architecture, the persona tier boundary, the endocrine layer, and what stays on your machine.",
-  "Guides": "Heavier tasks — like fine-tuning a real voice clone — that need a GPU this project doesn't assume you have.",
-  "Troubleshooting": "Real gotchas from real runs, not a generic FAQ.",
+  "Brain: Cognitive Architecture": "The 7-stage BDI turn loop, endocrine modulation mechanics, ACT-R/bitemporal memory, 3-tier safety boundaries, and research provenance.",
+  "Mesh, Fabric & System Contract": "NATS JetStream signal bus, D-107 unified offline/private compute fabric, runtime environment contracts, and RLS/WASI isolation.",
+  "Voice & Vision: Supporting Modalities": "Secondary perceptual pathways: dual-path STT/TTS, LS-EEND diarization target, and the 24 fps native-RAM vision gate.",
+  "API & Protocol Specifications": "FastAPI REST endpoints, WebSocket streaming turn contracts, and typed JetStream Pydantic schemas.",
+  "Developer & Operations Guides": "Migration from V4 multi-store to V4+ Postgres spine, dedicated private GPU servers, voice tuning, and custom mesh agents.",
+  "Testing & Quality Assurance": "4-gate Brain V4 evaluation harnesses (D-105), static typing/security checks, and mutation testing discipline.",
+  "Troubleshooting": "Hardware memory budgets, audio latency tuning, and operational diagnostics.",
 }
 
 export default function DocsHomePage() {
@@ -19,15 +22,20 @@ export default function DocsHomePage() {
     <div>
       <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-black/40">
         <span className="h-1.5 w-1.5 rounded-full bg-black/40" />
-        Documentation
+        Architecture &amp; Protocol Documentation
       </div>
       <h1 className="mb-4 text-4xl md:text-5xl font-light tracking-tight leading-[1.1]" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
         PALabs Docs
       </h1>
-      <p className="mb-12 max-w-xl text-base text-black/50 leading-relaxed">
-        Everything here lives in this repo and is checked against the actual
-        code, not a separate docs project that can drift from it.
+      <p className="mb-6 max-w-2xl text-base text-black/50 leading-relaxed">
+        Everything here maps directly to our codebase, Brain V4 evaluation ledger, and locked Mind-on-a-Chip V4+ specs — with clear distinction between shipped behavior and targets.
       </p>
+
+      <div className="mb-10 flex flex-wrap gap-2 text-[10px] font-mono uppercase tracking-wider">
+        <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">V4 · Shipped Baseline</span>
+        <span className="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">V4+ · D-107 Target (#230–#262)</span>
+        <span className="px-2.5 py-1 rounded-full bg-black/[0.05] text-black/65 border border-black/10">PoW · IEEE ICoICI-2026 Origin</span>
+      </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {DOCS_NAV.map((section) => (

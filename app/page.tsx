@@ -17,6 +17,7 @@ import { TrustAttachmentVisualizer } from "@/components/trust-attachment-visuali
 import { MemoryActivationVisualizer } from "@/components/memory-activation-visualizer"
 import { BenchmarkPreview } from "@/components/benchmark-preview"
 import { SecurityComplianceGrid } from "@/components/security-compliance-grid"
+import { IEEE_PROOF_OF_WORK } from "@/lib/research-citations"
 import { REPO_URL } from "@/lib/site"
 
 // ─── Intersection Observer hook ──────────────────────────────────────────────
@@ -135,7 +136,7 @@ export default function LandingPage() {
               LIVE PLAYGROUND
             </Link>
             <Link
-              href="/docs/getting-started/installation"
+              href="/docs"
               className="px-6 py-3 rounded-xl bg-white border border-black/10 text-xs tracking-wider font-medium text-black/70 hover:bg-[#fafaf8] transition-all"
             >
               READ DOCS
@@ -148,6 +149,19 @@ export default function LandingPage() {
             >
               GITHUB ↗
             </a>
+          </div>
+
+          <div className="mb-3 sm:mb-4 text-[11px] font-mono text-black/50 flex flex-wrap items-center gap-x-2 gap-y-1 [@media(max-height:480px)]:hidden">
+            <span>Early Proof of Work:</span>
+            <a
+              href={IEEE_PROOF_OF_WORK.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-black/25 hover:decoration-black text-black/75"
+            >
+              IEEE ICoICI-2026 (DOI: {IEEE_PROOF_OF_WORK.doi}) ↗
+            </a>
+            <span className="text-black/35">· Superseded by Brain V4 &amp; V4+</span>
           </div>
 
           {/* Hidden on very short viewports (e.g. a phone in landscape) so this
@@ -397,22 +411,33 @@ export default function LandingPage() {
         />
         <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight leading-[1.05]">
-            No waitlist.<br />It&apos;s already yours to run.
+            Open research.<br />Built in the open.
           </h2>
-          <p className="text-sm text-black/45 leading-relaxed">
-            Free and open source, MIT licensed. Clone it, describe your
-            friend, and start talking — no account required.
+          <p className="text-sm text-black/50 leading-relaxed">
+            Inspect the Brain V4 verification logs, explore the live mathematical playground,
+            or read the Mind-on-a-Chip V4+ architecture specification — MIT licensed and local-private by design.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 items-center justify-center pt-4">
-            <code className="text-xs sm:text-sm bg-white border border-black/10 rounded-xl px-5 py-3 text-black/70 font-mono shadow-xs">
-              curl -fsSL {REPO_URL.replace("github.com", "raw.githubusercontent.com")}/main/scripts/install.sh | bash
-            </code>
+          <div className="flex flex-wrap gap-3 items-center justify-center pt-4">
             <Link
-              href="/docs/getting-started/installation"
-              className="px-8 py-3 bg-[#111] text-white text-xs rounded-xl hover:bg-[#333] transition-colors tracking-widest font-medium whitespace-nowrap shadow-sm"
+              href="/research/mind-on-a-chip"
+              className="px-7 py-3 bg-[#111] text-white text-xs rounded-xl hover:bg-[#333] transition-colors tracking-widest font-medium whitespace-nowrap shadow-sm"
             >
-              READ INSTALL GUIDE
+              READ TECHNICAL REPORT →
             </Link>
+            <Link
+              href="/docs"
+              className="px-7 py-3 bg-white border border-black/15 text-black/80 text-xs rounded-xl hover:bg-[#fafaf8] transition-colors tracking-widest font-medium whitespace-nowrap"
+            >
+              EXPLORE DOCS
+            </Link>
+            <a
+              href={REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3 bg-black/[0.04] text-black/70 text-xs rounded-xl hover:bg-black/[0.08] transition-colors tracking-widest font-medium whitespace-nowrap"
+            >
+              GITHUB ↗
+            </a>
           </div>
         </div>
       </section>

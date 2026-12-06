@@ -4,13 +4,13 @@ Tips for maximizing performance, reducing latency, and keeping thermal headroom 
 
 ---
 
-## 1. Memory Optimization on 16GB Machines
+## 1. Memory Optimization on 16GB Machines (Brain V4)
 
-If you are running on a 16GB unified memory Apple Silicon Mac or 16GB Linux laptop:
+If you are running the shipped Brain V4 runtime on a 16GB unified-memory Apple Silicon Mac or 16GB Linux laptop:
 
-* **Use `llama3.2:1b` or `llama3.2:3b`**: 3B models offer the optimal balance of reasoning depth and fast time-to-first-token ($<300\text{ms}$).
-* **Disable Vision when not needed**: The Moondream VLM adds $\sim 1.7\text{ GB}$ of resident memory. Run `./start.sh full` without `--vision` for audio/text-only sessions.
-* **Configure Docker Memory Ceiling**: Set Docker Desktop's memory limit to **8GB** in Docker Settings $\rightarrow$ Resources.
+* **Use `qwen2.5:3b` (`D-105` Verified Baseline)**: Passed **240 / 240** 4-gate discipline checks cleanly while fitting inside ~`14.54–15.18 GB` peak m17 scenarios. Avoid `llama3.2:3b` for structured appraisal turns (`151 / 240` verbatim example-copy failures in `D-105`).
+* **Keep Vision Optional When Headroom Is Tight**: `Moondream` adds `~1.7 GB` resident RAM in shipped V4 builds.
+* **V4+ Unified Fabric Target (`D-107`)**: Mind-on-a-Chip targets `32–64 GB` sealed SoCs (`Qwen3.5-9B` `Q4_K_M`) with seamless LAN/direct offload to a private GPU workstation (`Qwen3-30B-A3B`) rather than cloud APIs.
 
 ---
 

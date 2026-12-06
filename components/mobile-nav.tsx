@@ -4,7 +4,6 @@ import { useState } from "react"
 import Link from "next/link"
 
 const NAV_LINKS = [
-  { label: "Download",    href: "/download" },
   { label: "Playground",  href: "/playground" },
   { label: "Docs",        href: "/docs" },
   { label: "Research",    href: "/research" },
@@ -56,11 +55,11 @@ export function MobileNav() {
 
           <div className="flex items-center gap-3">
             <Link
-              href="/#setup"
+              href="/research/mind-on-a-chip"
               className="text-[11px] px-4 py-2 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-all duration-200 tracking-wider font-medium hidden sm:block"
               style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
             >
-              GET STARTED
+              TECH REPORT
             </Link>
 
             {/* Burger — mobile only */}
@@ -117,12 +116,12 @@ export function MobileNav() {
             ))}
             <div className="mt-2 pt-2 border-t border-black/[0.06]">
               <Link
-                href="/#setup"
+                href="/research/mind-on-a-chip"
                 onClick={close}
                 className="block w-full text-center text-xs px-4 py-2.5 rounded-xl bg-[#111] text-white hover:bg-[#333] transition-all duration-200 tracking-wider font-medium"
                 style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}
               >
-                GET STARTED
+                TECH REPORT
               </Link>
             </div>
           </div>

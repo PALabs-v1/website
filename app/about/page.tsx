@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { IeeeProofOfWorkCard } from "@/components/ieee-proof-of-work-card"
 import { REPO_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -97,6 +98,14 @@ export default function AboutPage() {
             so there&apos;s a fix out before the details are.
           </p>
           <GitHubLink href={`${REPO_URL}/blob/main/SECURITY.md`}>Read the full security policy on GitHub</GitHubLink>
+        </div>
+
+        <div className="mt-12 border-t border-black/[0.06] pt-10 space-y-4">
+          <h2 className="text-xl font-light">Published Proof of Work</h2>
+          <p className="text-sm text-black/50 leading-relaxed">
+            Our early dual-layer architecture passed peer review at IEEE ICoICI-2026. The repository has since evolved significantly through Brain V4 (`D-101`–`D-108`) and Mind-on-a-Chip V4+ (`#230`–`#262`).
+          </p>
+          <IeeeProofOfWorkCard compact />
         </div>
 
         <div className="mt-12 border-t border-black/[0.06] pt-10">

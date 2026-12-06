@@ -48,6 +48,11 @@ export interface PersonaPreset {
     cadence: string
     emotionMapping: string
   }
+  mautGoals?: {
+    primaryGoal: "ENGAGE" | "COMFORT" | "INFORM" | "TEASE" | "PROTECT"
+    constitutionTier: "Tier 1 Temperament + Tier 2 Adaptive"
+    weights: { engage: number; comfort: number; challenge: number }
+  }
 }
 
 export interface CompanionRecipe {
@@ -103,6 +108,11 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
       cadence: "155 WPM · Dynamic pause bias (0.9x)",
       emotionMapping: "Swaps to REF_WARM_AUDIO_PATH for heart-to-hearts; REF_EXCITED for shared breakthroughs.",
     },
+    mautGoals: {
+      primaryGoal: "TEASE",
+      constitutionTier: "Tier 1 Temperament + Tier 2 Adaptive",
+      weights: { engage: 0.45, comfort: 0.25, challenge: 0.30 },
+    },
   },
   {
     id: "late-night-confidant",
@@ -145,6 +155,11 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
       description: "Soft, intimate baritone with generous inter-phrase silence and low vocal effort.",
       cadence: "130 WPM · Relaxed cadence (1.35x pause bias)",
       emotionMapping: "Anchored to REF_CALM_AUDIO_PATH with extended acoustic pause decay.",
+    },
+    mautGoals: {
+      primaryGoal: "COMFORT",
+      constitutionTier: "Tier 1 Temperament + Tier 2 Adaptive",
+      weights: { engage: 0.25, comfort: 0.55, challenge: 0.20 },
     },
   },
   {
@@ -189,6 +204,11 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
       cadence: "170 WPM · Fast cadence (0.75x pause bias)",
       emotionMapping: "Swaps to REF_EXCITED on breakthroughs; REF_CONCERNED on bad compromises.",
     },
+    mautGoals: {
+      primaryGoal: "ENGAGE",
+      constitutionTier: "Tier 1 Temperament + Tier 2 Adaptive",
+      weights: { engage: 0.50, comfort: 0.15, challenge: 0.35 },
+    },
   },
   {
     id: "grounded-sibling",
@@ -231,6 +251,11 @@ export const PERSONA_PRESETS: PersonaPreset[] = [
       description: "Clear, resonant, comforting tone with steady rhythmic pacing and grounded cadence.",
       cadence: "145 WPM · Measured pause bias (1.0x)",
       emotionMapping: "Balances REF_WARM and REF_CALM reference clips.",
+    },
+    mautGoals: {
+      primaryGoal: "PROTECT",
+      constitutionTier: "Tier 1 Temperament + Tier 2 Adaptive",
+      weights: { engage: 0.20, comfort: 0.40, challenge: 0.40 },
     },
   },
 ]
@@ -289,51 +314,49 @@ return VERIFY`,
   },
   {
     id: "biography-memory-seeding",
-    title: "4. Lifelong Biography & Lore Seeding",
+    title: "4. Bitemporal Memory & SubQ Geometric Retrieval",
     category: "Memory Seeding",
-    description: "Seed your companion with years of shared history, childhood memories, inside jokes, and personal values through Markdown biographical context.",
+    description: "Seed lifelong biography, shared history, and values into persistent storage; V4+ consolidates into single PostgreSQL + pgvector + bitemporal RLS (#237) with SubQ centroid/covariance lookup.",
     implementationDetails: [
-      "Writes directly to personal/biography.md and seeds into PostgreSQL pgvector on boot.",
-      "Neo4j Knowledge Graph automatically extracts (:User)-[:EXPERIENCED]->(:Memory) nodes.",
-      "ACT-R power-law retention keeps foundational emotional milestones permanently active.",
+      "Seeds personal/biography.md into PostgreSQL pgvector (and Neo4j graph in shipped V4; consolidated into single Postgres+pgvector+bitemporal in V4+ #237).",
+      "ACT-R power-law activation pairs with E7 contradiction supersession (0.00 obsolete fact rate verified).",
+      "Multi-person household deployments isolate per-person memories via strict app.person_id RLS (#252).",
     ],
-    codeSnippet: `# personal/biography.md
-# Shared Lifelong Context with Maya
-We grew up in the same neighborhood in Montreal. We used to stay up late building
-early computers and listening to retro synth music. We both hate corporate jargon
-and value unvarnished honesty. Maya teases me when I get into perfectionist paralysis.`,
-    targetFiles: ["personal/biography.md", "backend/app/persona/profile.py"],
+    codeSnippet: `# personal/biography.md -> bitemporal facts + SubQ lookup
+# V4+ target (#237): zero SQLite fallback, single PostgreSQL spine
+SELECT fact_id, content, activation_score
+FROM memory_bitemporal WHERE valid_to IS NULL AND person_id = current_setting('app.person_id');`,
+    targetFiles: ["personal/biography.md", "backend/app/state/memory_store.py"],
   },
   {
     id: "proactive-presence-outreach",
-    title: "5. Proactive Presence & Reconnect Queuing",
+    title: "5. Proactive Presence & Circuit-Broken Sleep DoRA",
     category: "Proactive Presence",
-    description: "Your friend doesn't just wait for you to type — they think while you're away, consolidate memories during REM sleep, and reach out spontaneously.",
+    description: "Your friend reflects during idle windows, consolidates episodes during sleep passes, and stages overnight DoRA weight adaptation with 3-gate regression checks (#246–#247).",
     implementationDetails: [
-      "Subconscious Agent runs offline reflection cycles and logs new beliefs to Neo4j.",
-      "Proactive Queue caches up to 5 unreceived thoughts during long offline periods.",
-      "When you reconnect, your friend delivers their thoughts organically with true presence.",
+      "Subconscious Agent runs background reflection cycles and queues proactive outreach across reconnects.",
+      "Proactive Queue caches up to 5 pending thoughts safely behind Brier calibration and Tier 0 floors.",
+      "V4+ target (#246): replay-gated rolling DoRA (rank 8/16) replaces naive sleep tuning with automated circuit breaking.",
     ],
-    codeSnippet: `# Reconnect thought delivery
+    codeSnippet: `# Reconnect thought delivery & Sleep DoRA gate
 if presence.is_reconnected and proactive_queue.has_pending():
     thought = proactive_queue.pop_most_relevant()
-    # "Hey, I was just thinking about that book you mentioned yesterday..."
     await nats.publish("chat.output", thought)`,
-    targetFiles: ["backend/app/agents/subconscious_agent.py", "backend/app/state/proactive_queue.py"],
+    targetFiles: ["backend/app/agents/subconscious_agent.py", "backend/app/cognitive/learning.py"],
   },
   {
     id: "voice-cloned-intimacy",
-    title: "6. 8-Second Voice Cloned Intimacy",
+    title: "6. Full-Duplex Acoustic Rendering & Diarization",
     category: "Voice Cloned Intimacy",
-    description: "Enroll an authentic 32kHz cloned voice using 8 seconds of microphone audio, with 4 emotional reference styles (Calm, Warm, Concerned, Excited).",
+    description: "Self-hosted neural speech pipeline with physical Rust PCM manipulation; V4 runs GPT-SoVITS + SenseVoice/whisper.cpp while V4+ targets Nemotron 3.5 ASR, Qwen3-TTS / VoxCPM2 & LS-EEND (#241–#242).",
     implementationDetails: [
-      "Captures clean 16kHz audio via Web Audio API or terminal record_voice.py.",
-      "Quantized GPT-SoVITS model extracts acoustic timbre without robotic artifacts.",
-      "Dual-path Whisper + SenseVoice enables a fast speculative barge-in reflex, targeting sub-150ms interruption.",
+      "Zero cloud voice fallback: pause bias, pitch contours, and 15 ms crossfade ducking execute locally in Rust.",
+      "Fast speculative barge-in classifies speech onset while accurate ASR produces final turns.",
+      "V4+ target (#241–#242): adds LS-EEND multi-speaker diarization and unified SoC / GPU box synthesis routing.",
     ],
-    codeSnippet: `# Record 8-second reference audio
-python backend/scripts/audio/record_voice.py --duration 8
-# Sets REF_AUDIO_PATH and REF_TEXT in .env for studio-quality 32kHz speech`,
-    targetFiles: [".env", "backend/voice_samples/", "backend/crates/voice-agent/"],
+    codeSnippet: `// backend/crates/voice-agent :: 15 ms linear crossfade & prosody
+let pause_multiplier = 0.6 + 0.8 * pause_bias;
+// Zero external cloud API egress -- local audio buffers only`,
+    targetFiles: ["backend/crates/voice-agent/", "backend/crates/stt-agent/"],
   },
 ]

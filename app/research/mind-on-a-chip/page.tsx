@@ -3,6 +3,8 @@ import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { BRAIN_EVAL_GATES, MIND_ON_A_CHIP_TARGETS } from "@/lib/benchmark-data"
+import { ARCHITECTURE_EVOLUTION } from "@/lib/comparison-data"
+import { IEEE_PROOF_OF_WORK } from "@/lib/research-citations"
 import { REPO_URL } from "@/lib/site"
 
 export const metadata: Metadata = {
@@ -289,6 +291,46 @@ export default function MindOnAChipReportPage() {
                 </span>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* Section 6: Architecture Evolution Beyond Early IEEE Proof of Work */}
+        <section className="bg-white rounded-2xl border border-black/[0.08] p-6 md:p-8 space-y-5 shadow-2xs">
+          <div className="border-b border-black/[0.06] pb-3 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">06 · Lineage &amp; Proof-of-Work Delta</span>
+              <h2 className="text-2xl font-light text-[#111] mt-1">What Changed Since Our ICoICI-2026 Paper</h2>
+              <p className="text-xs text-black/55 mt-1">
+                Our IEEE paper ({" "}
+                <a href={IEEE_PROOF_OF_WORK.url} target="_blank" rel="noopener noreferrer" className="underline">
+                  DOI: {IEEE_PROOF_OF_WORK.doi}
+                </a>
+                ) serves as peer-reviewed Proof of Work for the initial HNNA v1 prototype. Every layer below evolved substantially in Brain V4 and V4+.
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto rounded-xl border border-black/[0.07]">
+            <table className="w-full text-left text-xs font-sans">
+              <thead className="bg-[#fafaf8] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
+                <tr>
+                  <th className="p-3.5">Layer</th>
+                  <th className="p-3.5">IEEE ICoICI-2026 (Proof of Work)</th>
+                  <th className="p-3.5">Brain V4 (Shipped Verified)</th>
+                  <th className="p-3.5">Mind-on-a-Chip V4+ (Target)</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/[0.05] text-black/75">
+                {ARCHITECTURE_EVOLUTION.map((row) => (
+                  <tr key={row.layer} className="hover:bg-[#fafaf8]">
+                    <td className="p-3.5 font-medium text-black/90">{row.layer}</td>
+                    <td className="p-3.5 text-black/50">{row.publishedPaperHnna}</td>
+                    <td className="p-3.5 text-emerald-800">{row.shippedBrainV4}</td>
+                    <td className="p-3.5 text-amber-900">{row.mindOnAChipTarget}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
 

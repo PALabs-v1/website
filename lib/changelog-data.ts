@@ -73,6 +73,23 @@ export const CHANGELOG_DATA: ChangelogItem[] = [
     ],
   },
   {
+    version: "ICoICI-2026 Paper",
+    date: "1–3 Sept. 2026",
+    title: "Published IEEE Proof-of-Work Paper (HNNA v1)",
+    summary: "Peer-reviewed publication of our foundational Hybrid Neuromodulatory Network Architecture (HNNA) at the 4th IEEE International Conference on Intelligent Cyber Physical Systems and Internet of Things (Coimbatore, pp. 975–982, DOI: 10.1109/ICoICI69824.2026.11723498). Preserved as historical Proof of Work — superseded by Brain V4 (D-105) and Mind-on-a-Chip V4+ (D-107).",
+    status: "Released",
+    tags: ["Core", "Memory", "Voice", "Benchmarks"],
+    highlights: [
+      "Authors: A. Saha, S. Batra, and E. Dey — 2026 4th ICoICI, IEEE Xplore document 11723498.",
+      "Established System Part A (Rust) / Part B (Python) decoupling, Eq. (1)–(20) PAD-endocrine dynamics, ACT-R/PPR retrieval, and VAP turn-taking.",
+      "Superseded post-publication by Brain V4 empirical findings (D-105 qwen2.5:3b pivot) and D-107 single-store Postgres/pgvector + rolling DoRA targets (#230–#262).",
+    ],
+    metrics: [
+      { label: "IEEE DOI", value: "10.1109/ICoICI69824.2026.11723498" },
+      { label: "Proceedings", value: "ICoICI-2026 (pp. 975–982)" },
+    ],
+  },
+  {
     version: "v7.0.0",
     date: "August 2026",
     title: "Community Release: Fresh-Clone Boot, Persona Compiler, Web UI & Distribution",

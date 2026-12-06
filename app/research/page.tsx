@@ -4,6 +4,7 @@ import React from "react"
 import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
+import { IeeeProofOfWorkCard } from "@/components/ieee-proof-of-work-card"
 import { RESEARCH_CITATIONS, PILLAR_LABELS, PILLAR_ORDER, type ResearchPillar } from "@/lib/research-citations"
 
 function CitationList({ pillar }: { pillar: ResearchPillar }) {
@@ -108,6 +109,9 @@ export default function ResearchPage() {
             Read Technical Report →
           </Link>
         </div>
+
+        {/* Peer-Reviewed Proof-of-Work Citation (IEEE ICoICI-2026) */}
+        <IeeeProofOfWorkCard />
 
         {/* Methodology callout */}
         <div className="bg-black/[0.03] border border-black/[0.08] rounded-2xl p-6 space-y-2">

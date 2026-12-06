@@ -24,7 +24,7 @@ You may have a host-native PostgreSQL, Neo4j, or Redis service running locally.
 
 ### Solution:
 1. Ensure Ollama is running on the host: `ollama serve`.
-2. Confirm the model has been pulled: `ollama pull llama3.2:3b`.
+2. Confirm the D-105 verified baseline model has been pulled: `ollama pull qwen2.5:3b` (avoid `llama3.2:3b` for structured appraisal, which failed 151/240 turns in `D-105`).
 3. If running Linux, ensure `OLLAMA_BASE_URL` in `.env` is set to `http://172.17.0.1:11434` (host gateway) instead of `host.docker.internal`.
 
 ---

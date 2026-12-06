@@ -15,8 +15,10 @@ AI Friend is built as a **decoupled, multi-agent cognitive signal mesh**. Agents
 | **Transport Agent** | Python / LiveKit | WebRTC media bridge: chunks inbound PCM, ingests outbound audio, dispatches viseme packets. |
 | **Surfacing Agent** | Python / pgvector | ACT-R episodic memory retrieval and proactive recollection queueing. |
 | **Subconscious Agent** | Python / Neo4j | Background reflection, sleep-time consolidation, and unprompted proactive outreach. |
-| **Vision Agent** | Python / Moondream VLM | Screen and webcam visual appraisal with habituation filter dampening. |
+| **Vision Agent** | Python / Moondream (`V4`) -> `24 fps` RAM gate + `Qwen3-VL-4B` (`V4+`) | Screen and webcam observer; V4+ #243 keeps all raw frames strictly in native RAM. |
 | **Pulse Agent** | Python / asyncio | Mesh health, telemetry collection, and distributed heartbeat (`system.tick`). |
+
+> **Mind-on-a-Chip V4+ Role Split (`D-107`, `#233`, `#240`, `#254`):** Brain Agent decouples deterministic classification (`mmBERT-small` `140M` encoder target) from primary synthesis (`Qwen3.5-9B` / `Qwen3-30B-A3B`) across the unified offline/private GPU fabric, while external tool invocations move inside a `Wasmtime/WASI + CaMeL` capability sandbox.
 
 ---
 

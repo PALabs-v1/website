@@ -114,10 +114,28 @@ export default function ShowcasePage() {
               </div>
 
               <div className="p-4 rounded-xl border border-black/[0.06] bg-[#fafaf8] space-y-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-amber-700/80 block">Voice Cadence & Prosody</span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-amber-700/80 block">Voice Cadence &amp; Prosody</span>
                 <p className="text-xs text-black/65 leading-relaxed">{activePreset.voiceProfile.cadence} · {activePreset.voiceProfile.description}</p>
               </div>
             </div>
+
+            {activePreset.mautGoals && (
+              <div className="rounded-xl border border-black/[0.06] bg-[#fafaf8] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div>
+                  <span className="text-black/40 uppercase text-[10px] mr-2">MAUT Primary Goal:</span>
+                  <span className="px-2 py-0.5 rounded bg-black/[0.06] text-black/85 font-semibold">
+                    {activePreset.mautGoals.primaryGoal}
+                  </span>
+                </div>
+                <div className="text-[11px] text-black/55 flex flex-wrap gap-3">
+                  <span>{activePreset.mautGoals.constitutionTier}</span>
+                  <span>·</span>
+                  <span>
+                    Weights: Engage {activePreset.mautGoals.weights.engage.toFixed(2)} / Comfort {activePreset.mautGoals.weights.comfort.toFixed(2)} / Challenge {activePreset.mautGoals.weights.challenge.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+            )}
 
             {/* Live Dialogue Exchange demonstrating Authentic Friction */}
             <div className="rounded-xl border border-black/[0.07] bg-white p-5 space-y-3">

@@ -12,12 +12,20 @@ import {
   REAL_MICRO_BENCHMARKS,
   BRAIN_EVAL_GATES,
   MIND_ON_A_CHIP_TARGETS,
+  HNNA_PROOF_OF_WORK_METRICS,
 } from "@/lib/benchmark-data"
+import { IEEE_PROOF_OF_WORK } from "@/lib/research-citations"
+
+type EvidenceTier = "all" | "live" | "targets" | "proof-of-work"
 
 export default function BenchmarksPage() {
   const [selectedScenarioId, setSelectedScenarioId] = useState<number>(1)
+  const [tier, setTier] = useState<EvidenceTier>("all")
 
   const activeScenario = PRESSURE_SCENARIOS.find((s) => s.id === selectedScenarioId) || PRESSURE_SCENARIOS[0]
+  const showLive = tier === "all" || tier === "live"
+  const showTargets = tier === "all" || tier === "targets"
+  const showPow = tier === "all" || tier === "proof-of-work"
 
   return (
     <div className="bg-[#F5F4F0] text-[#111] min-h-screen font-sans antialiased">
@@ -25,21 +33,47 @@ export default function BenchmarksPage() {
 
       <main className="max-w-6xl mx-auto px-6 md:px-12 pt-36 pb-24 space-y-16">
         {/* Header */}
-        <div className="max-w-3xl">
-          <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-black/40">
-            <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
-            Verified Empirical Measurements (tools/measure/out/)
+        <div className="space-y-6">
+          <div className="max-w-3xl">
+            <div className="mb-3 inline-flex items-center gap-2 font-mono text-xs text-black/40">
+              <span className="h-1.5 w-1.5 rounded-full bg-purple-500" />
+              3-Tier Empirical Telemetry &amp; Design Targets
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-light tracking-tight text-[#111] mb-4" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
+              Empirical Hardware Benchmarks
+            </h1>
+            <p className="text-base text-black/50 leading-relaxed">
+              Verified measurements from current AI Friend runs (17.18 GB Unified Memory Host &amp; Brain V2/V4 eval gates), cleanly separated from unmeasured V4+ targets (#230–#262) and our early IEEE Proof-of-Work baseline.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-light tracking-tight text-[#111] mb-4" style={{ fontFamily: '"IBM Plex Sans", sans-serif' }}>
-            Empirical Hardware Benchmarks
-          </h1>
-          <p className="text-base text-black/50 leading-relaxed">
-            Real forensic measurements executed against physical hardware (17.18 GB Unified Memory Host) across 9 simultaneous multimodal pressure scenarios and micro-benchmark test harnesses.
-          </p>
+
+          <div className="flex flex-wrap gap-2 pb-4 border-b border-black/[0.08]">
+            {(
+              [
+                { id: "all", label: "All Evidence Tiers" },
+                { id: "live", label: "Tier 1 · Live Repo Telemetry" },
+                { id: "targets", label: "Tier 2 · Planned Budgets & V4+ Targets" },
+                { id: "proof-of-work", label: "Tier 3 · ICoICI-2026 Proof of Work" },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTier(t.id)}
+                className={`px-4 py-1.5 rounded-xl text-xs transition-all ${
+                  tier === t.id
+                    ? "bg-[#111] text-white font-medium shadow-2xs"
+                    : "bg-white text-black/60 border border-black/[0.06] hover:bg-black/[0.04]"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Section 1: The 9 Multimodal Pressure Scenarios */}
-        <section className="space-y-6">
+        {showLive && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">AUDIT.md §17 Scenarios</span>
@@ -120,10 +154,10 @@ export default function BenchmarksPage() {
               </div>
             </div>
           </div>
-        </section>
+        </section>}
 
         {/* Section 2: Real Micro-Benchmarks (tools/measure/out/) */}
-        <section className="space-y-6">
+        {showLive && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Subsystem Measurements</span>
             <h2 className="text-2xl font-light text-[#111] mt-1">Subsystem Micro-Benchmarks</h2>
@@ -154,10 +188,10 @@ export default function BenchmarksPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Section 3: Docker Container Infrastructure Memory Breakdown */}
-        <section className="space-y-6">
+        {showLive && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Infrastructure Footprint</span>
             <h2 className="text-2xl font-light text-[#111] mt-1">Docker Mesh Memory Breakdown (752.4 MiB Total)</h2>
@@ -175,10 +209,10 @@ export default function BenchmarksPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Section 4: Hardware Platform Matrix */}
-        <section className="space-y-6">
+        {showTargets && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Compatibility & Profiles</span>
             <h2 className="text-2xl font-light text-[#111] mt-1">Platform Performance Matrix</h2>
@@ -213,10 +247,10 @@ export default function BenchmarksPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </section>}
 
         {/* Section 5: Latency Waterfall Breakdown */}
-        <section className="space-y-6">
+        {showTargets && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4">
             <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Step-by-Step Breakdown</span>
             <h2 className="text-2xl font-light text-[#111] mt-1">Conversational Loop Latency Waterfall</h2>
@@ -242,10 +276,10 @@ export default function BenchmarksPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Section 6: Measured Cognitive & Continuity Eval Gates (Brain V2 / V4) */}
-        <section className="space-y-6">
+        {showLive && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Brain V2 &amp; V4 Evaluations</span>
@@ -286,10 +320,10 @@ export default function BenchmarksPage() {
               </div>
             ))}
           </div>
-        </section>
+        </section>}
 
         {/* Section 7: Mind-on-a-Chip V4+ Targets (Unmeasured — #230–#262) */}
-        <section className="space-y-6">
+        {showTargets && <section className="space-y-6">
           <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">D-107 Architecture Backlog (#230–#262)</span>
@@ -331,7 +365,41 @@ export default function BenchmarksPage() {
               </tbody>
             </table>
           </div>
-        </section>
+        </section>}
+
+        {/* Section 8: Historical IEEE Proof-of-Work Origin (ICoICI-2026) */}
+        {showPow && <section className="space-y-6">
+          <div className="border-b border-black/[0.08] pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-black/40">Tier 3 · Archival Proof of Work</span>
+              <h2 className="text-2xl font-light text-[#111] mt-1">IEEE ICoICI-2026 Baseline (Superseded)</h2>
+              <p className="text-xs text-black/50 mt-1">
+                Peer-reviewed historical evidence of our initial v1 HNNA prototype (
+                <a href={IEEE_PROOF_OF_WORK.url} target="_blank" rel="noopener noreferrer" className="underline">
+                  DOI: {IEEE_PROOF_OF_WORK.doi}
+                </a>
+                ). Preserved strictly as Proof of Work — superseded by Brain V4 &amp; V4+.
+              </p>
+            </div>
+            <span className="font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/[0.06] text-black/65 border border-black/15 font-semibold whitespace-nowrap">
+              Proof of Work Only
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {HNNA_PROOF_OF_WORK_METRICS.map((item) => (
+              <div key={item.metric} className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2.5 shadow-2xs">
+                <h3 className="text-sm font-medium text-[#111]">{item.metric}</h3>
+                <div className="text-base font-mono font-medium text-black/85">{item.publishedValue}</div>
+                <p className="text-xs text-black/50 leading-relaxed">{item.scopeAndCaveat}</p>
+                <div className="pt-2 border-t border-black/[0.05] text-xs text-black/65">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-black/40 block">Evolved Since Publication</span>
+                  {item.whatChangedSince}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>}
       </main>
 
       <SiteFooter />

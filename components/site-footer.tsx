@@ -5,27 +5,28 @@ export function SiteFooter() {
   return (
     <footer className="py-16 px-6 md:px-12 lg:px-20 border-t border-black/[0.08] bg-[#fafaf8] text-[#111]">
       <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 mb-12">
-        {/* Col 1: Product */}
+        {/* Col 1: Architecture & Labs */}
         <div className="space-y-3">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-black/40 block">Product</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase text-black/40 block">Architecture</span>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/download" className="text-black/60 hover:text-black transition-colors font-medium">Download & Install</Link></li>
+            <li><Link href="/research/mind-on-a-chip" className="text-black/60 hover:text-black transition-colors font-medium">Mind-on-a-Chip Report</Link></li>
             <li><Link href="/playground" className="text-black/60 hover:text-black transition-colors">Interactive Playground</Link></li>
-            <li><Link href="/#how" className="text-black/60 hover:text-black transition-colors">How It&apos;s Different</Link></li>
-            <li><Link href="/#mesh" className="text-black/60 hover:text-black transition-colors">Architecture Mesh</Link></li>
+            <li><Link href="/#architecture" className="text-black/60 hover:text-black transition-colors">System Contract</Link></li>
+            <li><Link href="/#mesh" className="text-black/60 hover:text-black transition-colors">Cognitive Mesh</Link></li>
             <li><Link href="/showcase" className="text-black/60 hover:text-black transition-colors">Persona Showcase</Link></li>
-            <li><Link href="/#setup" className="text-black/60 hover:text-black transition-colors">Quick Setup</Link></li>
+            <li><Link href="/roadmap" className="text-black/60 hover:text-black transition-colors">Roadmap (#230–#262)</Link></li>
           </ul>
         </div>
 
         {/* Col 2: Research & Comparison */}
         <div className="space-y-3">
-          <span className="font-mono text-[10px] tracking-widest uppercase text-black/40 block">Research & Data</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase text-black/40 block">Research &amp; Data</span>
           <ul className="space-y-2 text-xs">
             <li><Link href="/benchmarks" className="text-black/60 hover:text-black transition-colors">Hardware Benchmarks</Link></li>
-            <li><Link href="/comparison" className="text-black/60 hover:text-black transition-colors">Assistant Comparison</Link></li>
+            <li><Link href="/comparison" className="text-black/60 hover:text-black transition-colors">System Comparison</Link></li>
             <li><Link href="/research" className="text-black/60 hover:text-black transition-colors">Cognitive Science</Link></li>
-            <li><Link href="/changelog" className="text-black/60 hover:text-black transition-colors">Changelog & Roadmap</Link></li>
+            <li><Link href="/changelog" className="text-black/60 hover:text-black transition-colors">Release Ledger</Link></li>
+            <li><a href="https://ieeexplore.ieee.org/document/11723498/" target="_blank" rel="noopener noreferrer" className="text-black/60 hover:text-black transition-colors">IEEE Proof of Work ↗</a></li>
           </ul>
         </div>
 
@@ -33,11 +34,11 @@ export function SiteFooter() {
         <div className="space-y-3">
           <span className="font-mono text-[10px] tracking-widest uppercase text-black/40 block">Documentation</span>
           <ul className="space-y-2 text-xs">
-            <li><Link href="/docs/getting-started/installation" className="text-black/60 hover:text-black transition-colors">Installation Guide</Link></li>
-            <li><Link href="/docs/getting-started/quickstart" className="text-black/60 hover:text-black transition-colors">Quickstart</Link></li>
-            <li><Link href="/docs/concepts/architecture" className="text-black/60 hover:text-black transition-colors">Mesh Architecture</Link></li>
-            <li><Link href="/docs/api-reference/rest-endpoints" className="text-black/60 hover:text-black transition-colors">REST API Spec</Link></li>
-            <li><Link href="/docs/api-reference/websocket-protocol" className="text-black/60 hover:text-black transition-colors">WebSocket Spec</Link></li>
+            <li><Link href="/docs" className="text-black/60 hover:text-black transition-colors">Documentation Hub</Link></li>
+            <li><Link href="/docs/concepts/architecture-of-mind" className="text-black/60 hover:text-black transition-colors">Architecture of Mind</Link></li>
+            <li><Link href="/docs/concepts/unified-private-fabric" className="text-black/60 hover:text-black transition-colors">Offline &amp; Private Fabric</Link></li>
+            <li><Link href="/docs/concepts/privacy" className="text-black/60 hover:text-black transition-colors">Privacy &amp; RLS Isolation</Link></li>
+            <li><Link href="/docs/api-reference/rest-endpoints" className="text-black/60 hover:text-black transition-colors">API Specifications</Link></li>
           </ul>
         </div>
 

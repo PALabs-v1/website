@@ -1,6 +1,6 @@
-# Cloud LLM Fallback (Anthropic Claude)
+# Cloud LLM Fallback (Legacy Opt-In Escape Hatch)
 
-For hardware environments that cannot comfortably host a 3B+ LLM locally, AI Friend provides an optional, provider-agnostic **Cloud LLM Fallback** adapter.
+> **Scope Warning (`D-107`):** Under Mind-on-a-Chip (`D-107`), offline silicon (`32–64 GB` SoC) and a user's LAN/direct-linked GPU box form **one unified local-private compute fabric** with zero internet dependency. Cloud LLM fallback is strictly an optional legacy adapter for constrained environments — never part of the default or V4+ private-fabric guarantee.
 
 ---
 
