@@ -43,7 +43,7 @@ export function PaperMetricsCharts() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Chart 1: Turn-Taking & Pipeline Latency (Paper Fig. 3A & Table II) */}
-      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
         <div className="border-b border-black/[0.06] pb-3">
           <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">
             Paper Fig. 3 · Turn-Taking Latency
@@ -52,14 +52,14 @@ export function PaperMetricsCharts() {
             Speech Barge-In &amp; Edge Processing Delay (ms, lower is better)
           </h3>
         </div>
-        <div className="h-60 w-full">
+        <div className="h-60 w-full rounded-xl border border-black/[0.07] bg-[#fafaf8] p-3">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={TURN_LATENCY_CHART_DATA} layout="vertical" margin={{ top: 8, right: 20, left: 16, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eceae4" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
               <XAxis type="number" tick={{ fontSize: 11, fill: "#525252" }} unit=" ms" />
               <YAxis type="category" dataKey="system" width={145} tick={{ fontSize: 11, fill: "#111111" }} />
               <Tooltip
-                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e5e5e0", borderRadius: "10px", fontSize: "12px" }}
+                contentStyle={{ backgroundColor: "#fafaf8", border: "1px solid #d6d3cb", borderRadius: "10px", fontSize: "12px" }}
               />
               <Bar dataKey="ms" name="Latency (ms)" fill="#111111" radius={[0, 6, 6, 0]} />
             </BarChart>
@@ -71,7 +71,7 @@ export function PaperMetricsCharts() {
       </div>
 
       {/* Chart 2: Bounded ACT-R Memory Recall@K (Paper Fig. 5) */}
-      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
         <div className="border-b border-black/[0.06] pb-3">
           <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">
             Paper Fig. 5 · 100k-Memory Recall@K
@@ -80,18 +80,18 @@ export function PaperMetricsCharts() {
             Activation-Pruned vs. Unbounded Search (%)
           </h3>
         </div>
-        <div className="h-60 w-full">
+        <div className="h-60 w-full rounded-xl border border-black/[0.07] bg-[#fafaf8] p-3">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={RECALL_AT_K_CURVE} margin={{ top: 8, right: 20, left: 0, bottom: 8 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eceae4" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
               <XAxis dataKey="k" tick={{ fontSize: 11, fill: "#111111" }} />
               <YAxis domain={[40, 100]} tick={{ fontSize: 11, fill: "#525252" }} unit="%" />
               <Tooltip
-                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e5e5e0", borderRadius: "10px", fontSize: "12px" }}
+                contentStyle={{ backgroundColor: "#fafaf8", border: "1px solid #d6d3cb", borderRadius: "10px", fontSize: "12px" }}
               />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
               <Line type="monotone" dataKey="bounded" name="ACT-R Bounded Search (%)" stroke="#047857" strokeWidth={2.5} dot={{ r: 4 }} />
-              <Line type="monotone" dataKey="unbounded" name="Unbounded Vector Search (%)" stroke="#a3a3a3" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="unbounded" name="Unbounded Vector Search (%)" stroke="#9ca3af" strokeWidth={2} strokeDasharray="4 4" dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -108,14 +108,14 @@ export function PaperTablesSection() {
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Table I: Multi-Hop Graph Memory Traversal Latency */}
-        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
           <div className="border-b border-black/[0.06] pb-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">Paper Table I</span>
             <h3 className="text-lg font-light text-[#111] mt-0.5">Multi-Hop Graph Memory Traversal Latency</h3>
           </div>
           <div className="overflow-x-auto rounded-xl border border-black/[0.07]">
-            <table className="w-full text-left text-xs font-sans bg-white">
-              <thead className="bg-[#fafaf8] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
+            <table className="w-full text-left text-xs font-sans bg-[#fafaf8]">
+              <thead className="bg-[#F5F4F0] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
                 <tr>
                   <th className="p-3">Graph Hops</th>
                   <th className="p-3">Cached (ms)</th>
@@ -125,7 +125,7 @@ export function PaperTablesSection() {
               </thead>
               <tbody className="divide-y divide-black/[0.05] text-black/80 font-mono">
                 {PAPER_TABLE_I_TRAVERSAL.map((row) => (
-                  <tr key={row.hops} className="hover:bg-[#fafaf8]">
+                  <tr key={row.hops} className="hover:bg-[#F5F4F0]/60">
                     <td className="p-3 font-sans font-medium text-black/90">{row.hops} Hop{row.hops > 1 ? "s" : ""}</td>
                     <td className="p-3 text-emerald-800 font-semibold">{row.cachedMs.toFixed(3)}</td>
                     <td className="p-3">{row.uncachedMs.toFixed(2)}</td>
@@ -138,14 +138,14 @@ export function PaperTablesSection() {
         </div>
 
         {/* Table II: Pre-LLM and Post-LLM Pipeline Latencies */}
-        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+        <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
           <div className="border-b border-black/[0.06] pb-3">
             <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">Paper Table II</span>
             <h3 className="text-lg font-light text-[#111] mt-0.5">Pre-LLM &amp; Post-LLM Edge Pipeline Budgets</h3>
           </div>
           <div className="overflow-x-auto rounded-xl border border-black/[0.07]">
-            <table className="w-full text-left text-xs font-sans bg-white">
-              <thead className="bg-[#fafaf8] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
+            <table className="w-full text-left text-xs font-sans bg-[#fafaf8]">
+              <thead className="bg-[#F5F4F0] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
                 <tr>
                   <th className="p-3">Pipeline Component</th>
                   <th className="p-3">Optimized (ms)</th>
@@ -155,7 +155,7 @@ export function PaperTablesSection() {
               </thead>
               <tbody className="divide-y divide-black/[0.05] text-black/80">
                 {PAPER_TABLE_II_LATENCIES.map((row) => (
-                  <tr key={row.component} className="hover:bg-[#fafaf8]">
+                  <tr key={row.component} className="hover:bg-[#F5F4F0]/60">
                     <td className="p-3 font-medium text-black/90">{row.component}</td>
                     <td className="p-3 font-mono font-semibold text-black/90">{row.optMs}</td>
                     <td className="p-3 font-mono text-black/50">{row.budgetMs}</td>
@@ -169,19 +169,19 @@ export function PaperTablesSection() {
       </div>
 
       {/* Table III: Published SOTA Comparison (With Methodology Disclosure) */}
-      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
         <div className="border-b border-black/[0.06] pb-3 flex flex-wrap items-end justify-between gap-2">
           <div>
             <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">Paper Table III · Historical Proof of Work</span>
             <h3 className="text-lg font-light text-[#111] mt-0.5">State-of-the-Art Memory &amp; Realism Reference</h3>
           </div>
           <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-[#fafaf8] border border-black/[0.08] text-black/60">
-            Paper §III.E Calibrated Literature Proxies Noted
+            Calibrated Literature Proxies Noted
           </span>
         </div>
         <div className="overflow-x-auto rounded-xl border border-black/[0.07]">
-          <table className="w-full text-left text-xs font-sans bg-white">
-            <thead className="bg-[#fafaf8] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
+          <table className="w-full text-left text-xs font-sans bg-[#fafaf8]">
+            <thead className="bg-[#F5F4F0] border-b border-black/[0.06] text-[10px] font-mono uppercase text-black/45">
               <tr>
                 <th className="p-3.5">System</th>
                 <th className="p-3.5">ToM Valence MAE (lower better)</th>
@@ -192,7 +192,7 @@ export function PaperTablesSection() {
             </thead>
             <tbody className="divide-y divide-black/[0.05] text-black/80">
               {PAPER_TABLE_III_SOTA.map((row) => (
-                <tr key={row.model} className={row.model.startsWith("HNNA") ? "bg-emerald-50/30 font-medium" : "hover:bg-[#fafaf8]"}>
+                <tr key={row.model} className={row.model.startsWith("HNNA") ? "bg-emerald-50/40 font-medium" : "hover:bg-[#F5F4F0]/60"}>
                   <td className="p-3.5 text-black/90">{row.model}</td>
                   <td className="p-3.5 font-mono">{row.tomMae}</td>
                   <td className="p-3.5 font-mono">{row.recallAt5}</td>
@@ -220,7 +220,7 @@ export function RepoTelemetryCharts() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       {/* Live Memory Load Across 9 Scenarios */}
-      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
         <div className="border-b border-black/[0.06] pb-3">
           <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">
             Live Hardware Telemetry
@@ -229,14 +229,14 @@ export function RepoTelemetryCharts() {
             Host Unified Memory Across 9 Stress Scenarios (GB)
           </h3>
         </div>
-        <div className="h-56 w-full">
+        <div className="h-56 w-full rounded-xl border border-black/[0.07] bg-[#fafaf8] p-3">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={scenarioChartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eceae4" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#111111" }} />
               <YAxis domain={[13, 16]} tick={{ fontSize: 11, fill: "#525252" }} unit=" GB" />
               <Tooltip
-                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e5e5e0", borderRadius: "10px", fontSize: "12px" }}
+                contentStyle={{ backgroundColor: "#fafaf8", border: "1px solid #d6d3cb", borderRadius: "10px", fontSize: "12px" }}
               />
               <Bar dataKey="ramGB" name="Unified RAM Used (GB)" fill="#047857" radius={[6, 6, 0, 0]} />
             </BarChart>
@@ -248,7 +248,7 @@ export function RepoTelemetryCharts() {
       </div>
 
       {/* 240-Turn Model Discipline Harness */}
-      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-black/[0.08] bg-white p-6 space-y-4 shadow-sm">
         <div className="border-b border-black/[0.06] pb-3">
           <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">
             240-Turn Discipline Evaluation
@@ -257,14 +257,14 @@ export function RepoTelemetryCharts() {
             Structured Output Reliability (Why Perception Split Matters)
           </h3>
         </div>
-        <div className="h-56 w-full">
+        <div className="h-56 w-full rounded-xl border border-black/[0.07] bg-[#fafaf8] p-3">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={DISCIPLINE_HARNESS_DATA} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#eceae4" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" />
               <XAxis dataKey="model" tick={{ fontSize: 11, fill: "#111111" }} />
               <YAxis domain={[0, 240]} tick={{ fontSize: 11, fill: "#525252" }} />
               <Tooltip
-                contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e5e5e0", borderRadius: "10px", fontSize: "12px" }}
+                contentStyle={{ backgroundColor: "#fafaf8", border: "1px solid #d6d3cb", borderRadius: "10px", fontSize: "12px" }}
               />
               <Legend wrapperStyle={{ fontSize: "11px" }} />
               <Bar dataKey="cleanTurns" name="Clean Valid Turns" stackId="a" fill="#047857" radius={[0, 0, 0, 0]} />

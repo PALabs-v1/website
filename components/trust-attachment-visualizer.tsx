@@ -67,9 +67,9 @@ export function TrustAttachmentVisualizer() {
             Trust & Attachment Over Time
           </h3>
           <p className="text-xs text-black/45 mt-1 max-w-2xl">
-            Exact port of <code className="text-[11px]">AgentState.update_from_appraisal</code> — Marsh (1994)
-            trust (benevolence/competence/integrity) and Bowlby attachment, both driven by the same appraisal
-            that updates mood. Set the appraisal for one simulated turn, advance it, and watch the relationship move.
+            Live relational update loop — Marsh (1994) trust (benevolence, competence, integrity) and Bowlby
+            attachment driven by the same appraisal signals that update mood. Set the appraisal for one simulated
+            turn, advance it, and watch the relationship evolve.
           </p>
         </div>
         <select

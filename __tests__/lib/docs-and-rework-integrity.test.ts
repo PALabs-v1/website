@@ -82,7 +82,8 @@ describe('Full Website, Docs & Proof-of-Work Rework Integrity', () => {
     expect(diagramsSource).toContain('HybridNeuromodulatoryWorkflowDiagram')
     expect(diagramsSource).toContain('UnifiedFabricDiagram')
     expect(diagramsSource).toContain('ThreeTimescalePlasticityDiagram')
-    expect(diagramsSource).toContain('bg-white')
+    expect(diagramsSource).toContain('#fafaf8')
+    expect(diagramsSource).toContain('#F5F4F0')
 
     const visualsSource = fs.readFileSync(path.join(WEBSITE_ROOT, 'components/paper-visuals.tsx'), 'utf8')
     expect(visualsSource).toContain('PaperMetricsCharts')
