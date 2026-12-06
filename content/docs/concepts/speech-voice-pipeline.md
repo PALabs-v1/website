@@ -49,8 +49,8 @@ Voice synthesis is powered by a dedicated self-hosted **GPT-SoVITS** engine emit
 
 ---
 
-## Mind-on-a-Chip V4+ Acoustic Upgrades (`#241–#242`, Target)
+## Mind-on-a-Chip Next-Generation Acoustic Upgrades
 
-Planned upgrades replace monolithic STT/TTS adapters inside the unified offline/private fabric:
-* **ASR & Diarization (`#241`):** `Nemotron 3.5 ASR 0.6B` / `Qwen3-ASR` paired with **LS-EEND** (or `Nemotron 3 Diarization` / `pyannote Community-1`) for household multi-speaker attribution under `app.person_id` RLS.
-* **Expressive Speech (`#242`):** `Qwen3-TTS-12Hz` (`0.6B` / `1.7B`) and `VoxCPM2`, keeping zero cloud speech fallback and full Rust buffer control.
+Planned next-generation upgrades strengthen streaming turn-taking inside the unified offline/private fabric:
+* **ASR & Diarization:** `Nemotron 3.5 ASR 0.6B` / `Qwen 3-ASR` paired with streaming neural diarization (`LS-EEND`) for multi-speaker household attribution.
+* **Expressive Speech:** `Qwen 3-TTS-12Hz` (`0.6B` / `1.7B`) and `VoxCPM2`, maintaining zero cloud speech fallback and full real-time audio buffer control.

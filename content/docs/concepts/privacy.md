@@ -42,10 +42,10 @@ python backend/scripts/import_friend.py --archive my_friend_backup.tar.gz --forc
 
 ---
 
-## Unified Offline / Private Fabric & V4+ Targets (`D-107`, `#237`–`#258`)
+## Unified Offline / Private Fabric & Next-Generation Isolation
 
-In **D-107**, offline on-device silicon (`32–64 GB` SoC) and a LAN/direct-linked home GPU server form **one unified local-private compute fabric** with zero internet dependency. The active Mind-on-a-Chip engineering backlog (`#230`–`#262`, not yet shipped in runtime builds) further strengthens isolation:
+Offline portable silicon (`32–64 GB` SoC) and a LAN/direct-linked home GPU server form **one unified local-private compute fabric** with zero internet dependency. The next-generation Mind-on-a-Chip architecture strengthens containment end to end:
 
-- **Single-Store RLS (`#237`, `#252`):** Consolidates memory/affect persistence into `PostgreSQL + pgvector` (removing SQLite fallback) with strict `app.person_id` Row-Level Security and Shamir user-held key custody.
-- **Zero-Disk Vision (`#243`):** A `24 fps` transient perceptual frame ring buffer lives strictly in native RAM and never writes camera frames to disk.
-- **Sandboxed Execution (`#254`, `#258`):** All external tools run inside `Wasmtime/WASI` + `CaMeL` data-taint barriers, paired with a hardware-wired microphone mute LED on reference silicon.
+- **Single-Store Row Isolation:** Consolidates memory and affect persistence into `PostgreSQL + pgvector` (removing legacy SQLite fallbacks) with strict per-person row isolation and split user-held encryption keys.
+- **Zero-Disk Vision:** A `24 fps` transient perceptual frame ring buffer lives strictly in native RAM and never writes camera frames to disk.
+- **Sandboxed Execution:** All external tools run inside WebAssembly (`WASI`) + data-taint (`CaMeL`) capability barriers, paired with a physically wired microphone mute LED on reference silicon.

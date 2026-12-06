@@ -55,12 +55,12 @@ Standard retrieval systems rely on generic static embeddings or rigid dictionary
 
 ---
 
-## Subconscious REM Sleep Consolidation & V4+ Evolution (`#237`, `#246`)
+## Subconscious REM Sleep Consolidation & Next-Gen Evolution
 
-In the shipped Brain V4 baseline, when the conversational mesh is idle, `subconscious_agent` triggers an offline consolidation cycle across the 4-store topology:
-1. **Fact Extraction & Supersession (`E7`)**: Extracts updated facts and supersedes stale truths (`0.00` obsolete rate verified).
-2. **Knowledge Graph Sync**: Updates Neo4j entity relationships.
-3. **Decay Refresh**: Recalculates ACT-R activation scores across stored memories.
-4. **Proactive Reflection**: Generates unprompted spontaneous thoughts safely gated behind Brier calibration.
+In the shipped runtime baseline, when idle, the subconscious loop triggers an offline consolidation cycle across storage tiers:
+1. **Fact Extraction & Supersession:** Extracts updated facts and supersedes outdated truths (`0.00` stale answer rate verified).
+2. **Knowledge Graph Sync:** Updates relational entity links.
+3. **Decay Refresh:** Recalculates ACT-R activation scores across stored memories.
+4. **Proactive Reflection:** Generates spontaneous thoughts safely gated behind confidence calibration.
 
-> **V4+ Consolidated Target (`#237`, `#246`, `#252`):** Brain V4+ collapses fragmented stores (`Neo4j`, `Qdrant`, `SQLite state_cache.db`) into a **single `PostgreSQL + pgvector + bitemporal` spine** (zero SQLite fallback) with strict `app.person_id` Row-Level Security and **SubQ** Gaussian centroid/covariance retrieval, paired with 3-gate circuit-broken rolling `DoRA` adapters (`rank 8/16`) during sleep passes. See [V4+ Migration Guide](/docs/guides/migration-v4-plus).
+> **Next-Generation Consolidation Target:** Mind-on-a-Chip collapses fragmented stores into a **single `PostgreSQL + pgvector + bitemporal` spine** (zero SQLite fallback) with strict household row-level isolation and geometric centroid/covariance retrieval, paired with 3-gate circuit-broken rolling `DoRA` adapters (`rank 8/16`) during sleep passes. See [V4+ Migration Guide](/docs/guides/migration-v4-plus).

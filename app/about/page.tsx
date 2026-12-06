@@ -42,12 +42,12 @@ export default function AboutPage() {
           words — a persona compiler, an endocrine layer that measurably
           modulates how the model generates, a bitemporal &amp; ACT-R memory
           system, and a self-hosted voice pipeline, all operating on a unified
-          offline/private compute fabric (local SoC and optional LAN-linked GPU
-          box, zero cloud required). It&apos;s built as an open project: the
-          verified evals, locked Brain V4 decisions (`D-101`–`D-108`), and the{" "}
+          offline/private compute fabric (local silicon and optional LAN-linked GPU
+          box, zero cloud required). It&apos;s built as an open project: verified
+          evaluations, architectural principles, and our{" "}
           <Link href="/research/mind-on-a-chip" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">Mind-on-a-Chip technical report</Link>{" "}
           live openly alongside{" "}
-          <Link href="/docs" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">the docs</Link>.
+          <Link href="/docs" className="text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">the documentation</Link>.
         </p>
 
         <div className="mt-16 border-t border-black/[0.06] pt-10">
@@ -66,13 +66,9 @@ export default function AboutPage() {
         <div className="mt-12 border-t border-black/[0.06] pt-10">
           <h2 className="text-xl font-light mb-3">Contributing</h2>
           <p className="text-sm text-black/50 leading-relaxed mb-3">
-            Contributions go through a branch and a pull request against
-            `main`. New tests are expected to be mutation-tested — break the
-            code they cover and confirm they fail — and the full backend
-            suite plus `ruff check .` need to be green before it&apos;s done.
-            `.agents/CONTEXT.md`, the engineering ledger, records what was
-            actually built and measured; it&apos;s worth reading before a
-            non-trivial change.
+            Contributions go through branch review and automated test suites
+            with mutation-tested guarantees — breaking protected logic must fail
+            checks before landing, alongside transparent reasoning and benchmark records.
           </p>
           <GitHubLink href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>Read the contributing guide on GitHub</GitHubLink>
         </div>
@@ -103,7 +99,7 @@ export default function AboutPage() {
         <div className="mt-12 border-t border-black/[0.06] pt-10 space-y-4">
           <h2 className="text-xl font-light">Published Proof of Work</h2>
           <p className="text-sm text-black/50 leading-relaxed">
-            Our early dual-layer architecture passed peer review at IEEE ICoICI-2026. The repository has since evolved significantly through Brain V4 (`D-101`–`D-108`) and Mind-on-a-Chip V4+ (`#230`–`#262`).
+            Our early dual-layer architecture passed peer review at IEEE ICoICI-2026. The system has since evolved significantly through Brain V4 evaluations and our next-generation Mind-on-a-Chip design.
           </p>
           <IeeeProofOfWorkCard compact />
         </div>

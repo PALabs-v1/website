@@ -1,44 +1,29 @@
 # Visual Appraisal System
 
-The optional Visual Appraisal subsystem (`vision_agent`) equips your companion with spatial awareness, allowing it to see what you are looking at on your screen or webcam.
+The optional Visual Appraisal subsystem equips your companion with spatial awareness, allowing it to understand screen or camera context only when explicitly permitted.
 
 ---
 
-## Moondream Vision-Language Model (VLM)
+## Local Vision Model & Habituation Filter
 
-Visual appraisal uses the lightweight **Moondream** model running locally via Ollama:
-* **Footprint**: $\sim 1.7 \text{ GB}$ resident memory.
-* **Input**: Periodic JPEG frames captured from the screen or webcam.
-* **Output**: Semantic descriptions of visual activity, application context, and environmental changes.
-
----
-
-## The Habituation Filter
-
-Running a continuous vision model on every video frame wastes compute and fills memory with repetitive descriptions. AI Friend implements a **perceptual habituation filter**:
+Continuous vision processing wastes compute and fills memory with repetitive descriptions. Instead, frames pass through a **perceptual habituation filter**:
 
 ```mermaid
 graph LR
-    Frame[New Video Frame] --> Comp[PIL Image Difference]
-    Comp -->|Delta < Threshold| Sup[Habituation: Suppress VLM Call]
-    Comp -->|Delta >= Threshold| VLM[Novel Visual Event: Moondream Inference]
-    VLM --> Brain[Publish to vision.appraisal]
+    Frame["New Video Frame"] --> Comp["Luminance & Feature Delta Check"]
+    Comp -->|"Below Threshold"| Sup["Habituation: Suppress Vision Call"]
+    Comp -->|"Novel Change Detected"| VLM["Run Vision Appraisal"]
+    VLM --> Brain["Emit Semantic Descriptor"]
 ```
 
-1. Each incoming frame is compared against recent visual history using spatial luminance and feature variance.
-2. If you are reading a static article or writing code without major changes, the habituation filter **suppresses the VLM call**, conserving CPU/GPU cycles.
-3. When a major visual shift occurs (e.g. switching tabs, opening a diagram, a person walking into view), the filter breaks habituation and triggers a full visual appraisal pass.
+1. Incoming frames are compared against recent visual history using luminance and feature variance.
+2. When you are reading text or working without major visual changes, calls are suppressed automatically to save memory and compute.
+3. When a genuine context shift occurs, a compact semantic scene descriptor passes into the cognitive loop.
 
 ---
 
-## Multimodal Grounding
+## Mind-on-a-Chip Next-Generation Vision Gate
 
-Visual appraisals are wrapped in delimited metadata blocks in the cognitive context window, allowing the agent to naturally comment on what you are doing (e.g., *"That's a tricky Rust compiler error in line 42"*).
-
----
-
-## Mind-on-a-Chip V4+ Perceptual Gate (`#243`, Target)
-
-In Brain V4+, the periodic JPEG polling path upgrades to a **24 fps transient frame ring buffer held exclusively in native RAM** (strictly zero disk writes) backed by `Qwen3-VL-4B-Instruct`:
-* Raw camera frames expire immediately in volatile RAM after salience evaluation.
-* Only compact semantic scene descriptors pass downstream into bitemporal memory under `app.person_id` Row-Level Security.
+In the next-generation Mind-on-a-Chip design, periodic snapshot polling upgrades to a **24 fps transient frame ring buffer held strictly in native RAM** (zero disk writes) powered by **Qwen 3-VL 4B**:
+* Raw camera frames expire immediately inside volatile RAM after salience evaluation.
+* Only compact semantic scene descriptors enter bitemporal memory under household row-level isolation.

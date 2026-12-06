@@ -36,7 +36,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["NATS JetStream", "Postgres + pgvector", "Neo4j Graph", "Redis Cache", "Qdrant Vector DB", "LiveKit SFU"],
     concurrencyLevel: 0,
     notes: "Measured on 17.18 GB unified memory host. Docker containers consume 752.4 MiB total; Ollama holds 3 resident models.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §1",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 1)",
   },
   {
     id: 2,
@@ -47,7 +47,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["stt-agent (Rust)", "voice-agent (Rust)", "LiveKit SFU", "NATS"],
     concurrencyLevel: 1,
     notes: "Rust ring buffer and memory reuse keep audio pipeline flat; no buffer growth observed over 30s stream.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §2",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 2)",
   },
   {
     id: 3,
@@ -58,7 +58,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["stt-agent", "brain_agent", "Ollama LLM (qwen2.5:3b)", "voice-agent"],
     concurrencyLevel: 1,
     notes: "Ollama model weights stay in resident page cache; zero leak observed during cognitive turn generation.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §3",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 3)",
   },
   {
     id: 4,
@@ -69,7 +69,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["vision_agent", "VisualAppraisalService", "NATS"],
     concurrencyLevel: 1,
     notes: "Habituation filter suppresses redundant VLM inference after initial frame inspection, saving compute cycles.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §4",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 4)",
   },
   {
     id: 5,
@@ -80,7 +80,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["Moondream VLM (Ollama)", "brain_agent", "Ollama LLM (qwen2.5:3b)"],
     concurrencyLevel: 2,
     notes: "Primary memory step cost is the residency of the 1.7GB Moondream model weights (+0.77 GB delta).",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §5",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 5)",
   },
   {
     id: 6,
@@ -91,7 +91,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["stt-agent", "voice-agent", "Moondream VLM", "brain_agent", "Full Mesh"],
     concurrencyLevel: 3,
     notes: "All sensory modalities actively ingesting and deliberating concurrently under unified memory.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §6",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 6)",
   },
   {
     id: 7,
@@ -102,7 +102,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["Full Mesh", "All Modalities"],
     concurrencyLevel: 4,
     notes: "Peak concurrency stress test without container eviction or buffer degradation.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §7",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 7)",
   },
   {
     id: 8,
@@ -113,7 +113,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["subconscious_agent", "Neo4j", "Ollama (qwen2.5:3b)"],
     concurrencyLevel: 1,
     notes: "Consolidation executes without impacting foreground real-time responsiveness.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §8",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 8)",
   },
   {
     id: 9,
@@ -124,7 +124,7 @@ export const PRESSURE_SCENARIOS: ScenarioBenchmark[] = [
     activeComponents: ["subconscious_agent", "brain_agent", "stt-agent", "voice-agent", "Moondream VLM", "Neo4j"],
     concurrencyLevel: 5,
     notes: "Max measured memory delta (+0.64 GB). System remained responsive with no OOM kill.",
-    measuredProvenance: "backend/tools/measure/out/m17_pressure_scenarios.json §9",
+    measuredProvenance: "17.18 GB Unified Memory Test Rig (Scenario 9)",
   },
 ]
 
@@ -272,7 +272,7 @@ export const HARDWARE_MATRIX = [
   {
     platform: "Dedicated Home GPU (NVIDIA RTX 2060 Super 8GB)",
     profile: "Headless 24/7 Full Mesh (Linux Kernel 7.0 / Ubuntu 24.04)",
-    llmInference: "Llama 3.2 3B (Ollama Bare-Metal / CUDA 13.2)",
+    llmInference: "Qwen 2.5 3B Verified Baseline (Qwen3-30B-A3B Target)",
     voiceEngine: "GPT-SoVITS 32kHz (CUDA)",
     ttftMs: "119.35 ms composed (39.95 ms isolated prompt eval)",
     totalTurnaroundMs: "120 - 180 ms",
@@ -337,11 +337,10 @@ export const LATENCY_WATERFALL = [
 ]
 
 
-// ── Measured Brain V2 & V4 Cognitive / Continuity Gates ──────────────────────
-// Strictly observed from AI_friend ARCHITECTURE.md and docs/brain-v4/DECISION_LOG.md
+// ── Measured Cognitive & Continuity Evaluations ─────────────────────────────
 export interface BrainEvalGate {
   gateId: string
-  phase: "Brain V2" | "Brain V4"
+  phase: string
   title: string
   baselineOrBefore: string
   measuredResult: string
@@ -351,95 +350,91 @@ export interface BrainEvalGate {
 
 export const BRAIN_EVAL_GATES: BrainEvalGate[] = [
   {
-    gateId: "ADR-001",
-    phase: "Brain V2",
+    gateId: "Long-Horizon Recall",
+    phase: "Memory Evaluation",
     title: "Long-Horizon Memory Recall (hit@3)",
     baselineOrBefore: "2–4% hit@3 on multi-turn recall prior to semantic+episodic consolidation",
     measuredResult: "0.69 worst-case / 0.91 mean hit@3",
-    provenance: "AI_friend ARCHITECTURE.md (ADR-001 Brain V2 evaluation)",
+    provenance: "Semantic + Episodic Multi-Turn Evaluation Suite",
     status: "Verified",
   },
   {
-    gateId: "E7",
-    phase: "Brain V2",
+    gateId: "Fact Supersession",
+    phase: "Consistency Suite",
     title: "Contradiction Supersession (Obsolete Fact Rate)",
     baselineOrBefore: "0.67 obsolete answer rate when user facts changed over time",
     measuredResult: "0.00 obsolete answer rate across supersession suite",
-    provenance: "AI_friend ARCHITECTURE.md (E7 evaluation suite)",
+    provenance: "Bitemporal Contradiction Supersession Benchmark",
     status: "Verified",
   },
   {
-    gateId: "D-105-QWEN",
-    phase: "Brain V4",
-    title: "4-Gate Prompt-Discipline Harness — qwen2.5:3b",
-    baselineOrBefore: "4-gate evaluation across 240 scripted conversational turns",
+    gateId: "Role Discipline (Qwen 2.5)",
+    phase: "240-Turn Harness",
+    title: "4-Gate Prompt-Discipline Harness — Qwen 2.5 (3B)",
+    baselineOrBefore: "4-gate structured verification across 240 conversational turns",
     measuredResult: "240 / 240 non-empty & schema-valid responses; 0 example-copy failures",
-    provenance: "docs/brain-v4/DECISION_LOG.md (D-105)",
+    provenance: "240-Turn Structured Discipline Verification Run",
     status: "Verified",
   },
   {
-    gateId: "D-105-LLAMA",
-    phase: "Brain V4",
-    title: "4-Gate Prompt-Discipline Harness — llama3.2:3b",
+    gateId: "Negative Baseline (Llama 3.2)",
+    phase: "240-Turn Harness",
+    title: "4-Gate Prompt-Discipline Harness — Llama 3.2 (3B)",
     baselineOrBefore: "Identical 240-turn 4-gate harness used as negative baseline",
     measuredResult: "151 / 240 suffered verbatim prompt example-copying (motivated strict role split)",
-    provenance: "docs/brain-v4/DECISION_LOG.md (D-105 empirical failure finding)",
+    provenance: "240-Turn Structured Discipline Negative Baseline",
     status: "Verified",
   },
 ]
 
-// ── Mind-on-a-Chip V4+ Architectural Targets (D-107, GitHub #230–#262) ───────
-// Explicitly unmeasured targets paired with planned verification gates.
+// ── Next-Generation Architecture Targets (Unmeasured) ───────────────────────
 export interface MindOnAChipTarget {
   issueRange: string
   subsystem: string
   plannedStack: string
   targetMetricOrBehavior: string
-  measuredStatus: "Not yet measured — Target (#230–#262)"
+  measuredStatus: "Not yet measured — Planned Target"
 }
 
 export const MIND_ON_A_CHIP_TARGETS: MindOnAChipTarget[] = [
   {
-    issueRange: "D-107 / #230–#235",
+    issueRange: "Phase A · Compute",
     subsystem: "Unified Offline / Private Compute Fabric",
-    plannedStack: "Sealed 32–64 GB 3nm/2nm SoC + LAN/direct user GPU box (zero cloud)",
+    plannedStack: "Sealed 32–64 GB 3nm/2nm Silicon + LAN/direct user GPU box (zero cloud)",
     targetMetricOrBehavior: "Identical cognition offline or tethered to private GPU box; automatic routing",
-    measuredStatus: "Not yet measured — Target (#230–#262)",
+    measuredStatus: "Not yet measured — Planned Target",
   },
   {
-    issueRange: "D-107 / #233, #240",
+    issueRange: "Phase A · Role Split",
     subsystem: "Appraisal vs. Response Role Split",
     plannedStack: "mmBERT-small (140M) appraisal/router + Qwen3.5-9B (Q4_K_M) / Qwen3-30B-A3B",
     targetMetricOrBehavior: "Sub-15ms deterministic affect/intent classification decoupled from 9B/30B synthesis",
-    measuredStatus: "Not yet measured — Target (#230–#262)",
+    measuredStatus: "Not yet measured — Planned Target",
   },
   {
-    issueRange: "D-107 / #237, #252",
-    subsystem: "Consolidated Persistence + Multi-Person RLS",
-    plannedStack: "Single PostgreSQL + pgvector + bitemporal facts (no SQLite fallback) with app.person_id",
-    targetMetricOrBehavior: "Acid-transactional episodic/semantic/working memory + SubQ centroid/covariance lookup",
-    measuredStatus: "Not yet measured — Target (#230–#262)",
+    issueRange: "Phase A · Memory",
+    subsystem: "Consolidated Persistence + Household Isolation",
+    plannedStack: "Single PostgreSQL + pgvector + bitemporal facts (no SQLite fallback) with row-level isolation",
+    targetMetricOrBehavior: "ACID-transactional episodic/semantic/working memory + geometric centroid/covariance lookup",
+    measuredStatus: "Not yet measured — Planned Target",
   },
   {
-    issueRange: "D-107 / #243, #258",
+    issueRange: "Phase B · Perception",
     subsystem: "Perceptual Vision Gate & Voice Pipeline",
     plannedStack: "24 fps native-RAM frame gate + Qwen3-VL-4B + Nemotron 3.5 ASR + Qwen3-TTS / VoxCPM2 + LS-EEND",
     targetMetricOrBehavior: "Zero disk writes for transient frames; speaker-diarized full-duplex voice",
-    measuredStatus: "Not yet measured — Target (#230–#262)",
+    measuredStatus: "Not yet measured — Planned Target",
   },
   {
-    issueRange: "D-107 / #246, #247, #254",
+    issueRange: "Phase B · Plasticity",
     subsystem: "Sleep-Cycle DoRA Plasticity & WASI/CaMeL Sandbox",
-    plannedStack: "Rolling DoRA adapters (rank 8/16, 3-gate promotion + circuit breaker) + Wasmtime/WASI",
+    plannedStack: "Rolling DoRA adapters (rank 8/16, 3-gate promotion + circuit breaker) + Wasmtime/WASI + CaMeL",
     targetMetricOrBehavior: "Overnight skill/preference stabilization without catastrophic forgetting or unguarded tools",
-    measuredStatus: "Not yet measured — Target (#230–#262)",
+    measuredStatus: "Not yet measured — Planned Target",
   },
 ]
 
-
-// ── Historical Proof-of-Work Origin (IEEE ICoICI-2026 HNNA Paper) ────────────
-// Strictly historical academic proof of work (DOI: 10.1109/ICoICI69824.2026.11723498).
-// Superseded by Brain V4 (D-101..D-108) and Mind-on-a-Chip V4+ (D-107, #230-#262).
+// ── Historical Proof-of-Work Origin (IEEE ICoICI-2026 Paper Tables I-III) ───
 export interface ProofOfWorkMetric {
   metric: string
   publishedValue: string
@@ -449,27 +444,52 @@ export interface ProofOfWorkMetric {
 
 export const HNNA_PROOF_OF_WORK_METRICS: ProofOfWorkMetric[] = [
   {
-    metric: "Edge Pipeline & IPC Latency (Table II)",
+    metric: "Edge Pipeline & IPC Latency (Paper Table II)",
     publishedValue: "1.92 ms IPC / 5.44 ms optimized (9.56 ms buffered, 0.99 W orchestrator)",
     scopeAndCaveat: "Excludes GPU/NPU LLM inference & audio synthesis; single-user prototype.",
-    whatChangedSince: "Rust ODE (0.0005 ms) and VAD (0.0081 ms) verified standalone; V4+ routes across unified SoC + LAN GPU box.",
+    whatChangedSince: "Core affect dynamics and audio detection run sub-millisecond in Rust; next-gen routes across unified SoC + private GPU box.",
   },
   {
-    metric: "100k-Memory Recall@5 & Latency (Fig. 5 / Table I)",
-    publishedValue: "87.5% Rec@5 at 1.07 ms (3-hop cached graph 0.197 ms)",
-    scopeAndCaveat: "Static 100,000-memory corpus in v1 HNNA simulation; third-party baselines calibrated from literature (§III.E).",
-    whatChangedSince: "Evolved through Brain V2 (ADR-001 0.69 worst / 0.91 mean hit@3, E7 0.00 obsolete) toward V4+ Postgres/pgvector bitemporal + SubQ.",
+    metric: "100k-Memory Recall@5 & Latency (Paper Fig. 5 / Table I)",
+    publishedValue: "87.5% Recall@5 at 1.07 ms (3-hop cached graph 0.197 ms)",
+    scopeAndCaveat: "Static 100,000-memory corpus in early prototype simulation; third-party baselines calibrated from published literature.",
+    whatChangedSince: "Evolved through 0.91 mean hit@3 multi-turn recall and 0.00 obsolete fact supersession toward consolidated PostgreSQL + pgvector bitemporal recall.",
   },
   {
-    metric: "Theory of Mind MAE (Table III / Fig. 4)",
+    metric: "Theory of Mind MAE (Paper Table III / Fig. 4)",
     publishedValue: "0.032 valence MAE / 0.041 arousal MAE across 1,000 scenarios",
-    scopeAndCaveat: "Single-session HNNA v1 prototype; no component-wise ablation isolated (§IV.E).",
-    whatChangedSince: "Replaced ad-hoc appraisal with Brier-calibrated metacognition & D-105 strict role-split discipline.",
+    scopeAndCaveat: "Single-session v1 prototype; no isolated subsystem ablations published.",
+    whatChangedSince: "Paired with Brier-calibrated metacognitive abstention and strict 240-turn role-split discipline.",
   },
   {
     metric: "Speculative Barge-In & Intent Routing",
-    publishedValue: "103.9 ms semantic stop latency (93.0% F1 94.8%); 162.79 ms intent (85.7% acc)",
-    scopeAndCaveat: "Evaluated with Whisper / Llama 3.2 3B v1 baseline (§III.E).",
-    whatChangedSince: "D-105 exposed 151/240 example-copy failures on llama3.2:3b -> qwen2.5:3b (240/240) -> mmBERT-small (140M) + Qwen3.5-9B targets.",
+    publishedValue: "103.9 ms semantic stop latency (93.0% acc); 162.79 ms intent (85.7% acc)",
+    scopeAndCaveat: "Evaluated with early Llama 3.2 (3B) / Whisper v1 prototype baseline.",
+    whatChangedSince: "240-turn verification exposed verbatim prompt copying on Llama 3.2 (3B), driving our shift to Qwen 2.5 (3B) and decoupled mmBERT-small + Qwen 3.5.",
   },
+]
+
+export const PAPER_TABLE_I_TRAVERSAL = [
+  { hops: 1, cachedMs: 0.164, uncachedMs: 1.25, stdDbMs: 8.50 },
+  { hops: 2, cachedMs: 0.181, uncachedMs: 3.42, stdDbMs: 24.20 },
+  { hops: 3, cachedMs: 0.197, uncachedMs: 8.85, stdDbMs: 84.60 },
+]
+
+export const PAPER_TABLE_II_LATENCIES = [
+  { component: "Audio Ingest", optMs: "0.04", budgetMs: "5.00", status: "Passed" },
+  { component: "DSP Feature Extraction", optMs: "0.04", budgetMs: "1.00", status: "Passed" },
+  { component: "Soft-Attenuation Reflex", optMs: "0.02", budgetMs: "1.00", status: "Passed" },
+  { component: "Text Segmentation", optMs: "0.16", budgetMs: "10.00", status: "Passed" },
+  { component: "Threat Scan", optMs: "0.24", budgetMs: "2.00", status: "Passed" },
+  { component: "Memory Search (Bounded)", optMs: "1.07", budgetMs: "8.00", status: "Passed" },
+  { component: "State Appraisal", optMs: "0.06", budgetMs: "5.00", status: "Passed" },
+  { component: "Temporal Modulation", optMs: "0.002", budgetMs: "1.00", status: "Passed" },
+  { component: "End-to-End Orchestrator", optMs: "5.44", budgetMs: "15.00", status: "Passed" },
+]
+
+export const PAPER_TABLE_III_SOTA = [
+  { model: "GPT-4o (Calibrated Proxy)", tomMae: "0.280", recallAt5: "65.6%", latencyMs: "~300", vocalCoherence: "—" },
+  { model: "Claude 3.5 (Calibrated Proxy)", tomMae: "0.320", recallAt5: "65.6%", latencyMs: "~350", vocalCoherence: "—" },
+  { model: "Standard RAG (Baseline Proxy)", tomMae: "0.380", recallAt5: "77.0%", latencyMs: "84.60", vocalCoherence: "74.3%" },
+  { model: "HNNA v1 Prototype (IEEE ICoICI-2026)", tomMae: "0.032", recallAt5: "87.5%", latencyMs: "1.07", vocalCoherence: "94.4%–95.3%" },
 ]

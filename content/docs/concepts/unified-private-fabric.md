@@ -1,8 +1,16 @@
-# Unified Offline & Private Compute Fabric (`D-107`)
+# Unified Offline & Private Compute Fabric
 
-> **Status:** Locked architectural specification (**Brain V4+ / Mind-on-a-Chip**, GitHub epics `#230`–`#235`) — **target, not yet measured** in production silicon runs.
+> **Status:** Locked next-generation architectural specification (**Mind-on-a-Chip V4+**) — **target design, not yet measured** in production silicon runs.
 
-In Brain V4+ (`D-107`), **Offline Silicon** and a user's **Private GPU Server** are not separate deployment products, modes, or codebases. They form **one unified local-private compute fabric**.
+In our next-generation architecture, **Offline Silicon** and a user's **Private GPU Server** are not separate products, deployment modes, or software stacks. They form **one unified local-private compute fabric**.
+
+```mermaid
+flowchart LR
+    SoC["Portable Sealed Silicon (32-64 GB SoC)"] <-->|"LAN or Direct Link"| GPU["Private Home GPU Server (Optional Compute Box)"]
+    SoC --> Spine["Consolidated Bitemporal Memory Spine (Zero Cloud)"]
+    GPU --> Spine
+    Sandbox["Sandboxed Tools (WebAssembly + Data-Taint Isolation)"] --- SoC
+```
 
 ---
 
@@ -10,11 +18,11 @@ In Brain V4+ (`D-107`), **Offline Silicon** and a user's **Private GPU Server** 
 
 | Topology Node | Hardware Envelope | Active Role in the Fabric |
 | :--- | :--- | :--- |
-| **Portable Sealed SoC** | `32–64 GB` unified 3nm/2nm SoC | Always-on cognitive baseline: `mmBERT-small` (`140M`) appraisal, `Qwen3.5-9B` (`Q4_K_M`) synthesis, `PostgreSQL + pgvector + bitemporal` spine, `24 fps` native-RAM vision gate, self-hosted speech (`Nemotron 3.5 ASR / Qwen3-TTS / LS-EEND`). |
-| **Private GPU Box** | User workstation / home server via **LAN or direct link** | High-throughput compute expansion inside the same local-private boundary: promotes synthesis transparently to `Qwen3-30B-A3B-Instruct-2507` and accelerates overnight `DoRA` sleep consolidation (`#246–#247`). |
+| **Portable Sealed SoC** | `32–64 GB` unified memory SoC | Always-on cognitive baseline: lightweight `mmBERT-small` appraisal, `Qwen 3.5 9B` synthesis, consolidated `PostgreSQL + pgvector` bitemporal spine, `24 fps` RAM-only vision gate, self-hosted speech & diarization. |
+| **Private GPU Box** | User workstation / home server via **LAN or direct link** | High-throughput compute expansion inside the same local-private boundary: promotes synthesis transparently to `Qwen 3 30B MoE` and accelerates overnight replay-gated adaptation. |
 
-* **Zero Internet Dependency:** Whether connected over a local switch, direct peer link, or completely air-gapped, identity, memory state, safety boundaries, and endocrine trajectory never wait on or fall back to cloud endpoints.
-* **Single Persistence Truth (`#237`, `#252`):** Bitemporal facts, episodic embeddings, and row-level household isolation (`app.person_id` RLS) live inside a consolidated `PostgreSQL + pgvector` spine rather than split across SQLite and remote caches.
-* **Physical Custody (`#254`, `#258`):** All external tool calls run inside `Wasmtime/WASI + CaMeL` capability sandboxes, paired with Shamir user-held key custody and a physically wired microphone mute LED.
+* **Zero Internet Dependency:** Whether connected over a local switch, direct peer link, or completely air-gapped, identity, memory state, safety boundaries, and endocrine trajectory never depend on or fall back to cloud endpoints.
+* **Single Persistence Truth:** Bitemporal facts, episodic embeddings, and per-person household isolation live inside one consolidated transactional memory spine rather than split caches.
+* **Physical Custody:** External tools run inside strict WebAssembly capability sandboxes, paired with split user-held encryption keys and a physically wired microphone mute LED.
 
 See the full [Mind-on-a-Chip Technical Report](/research/mind-on-a-chip) and [Hardware Benchmarks](/benchmarks).

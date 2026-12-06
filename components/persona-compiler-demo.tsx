@@ -156,10 +156,10 @@ export function PersonaCompilerDemo() {
                 </div>
               ))}
               <div className="text-[11px] text-black/45 bg-black/[0.02] border border-black/[0.05] rounded-lg p-3 mt-2">
-                These {inferences.length} values are computed fresh on every slider move by the
-                exact same formula as <code className="text-[10px]">backend/app/persona/compiler.py</code>.
-                Try the Trust & Attachment demo to see how <code className="text-[10px]">trustChangeRate</code> and{" "}
-                <code className="text-[10px]">attachmentGrowthRate</code> above then drive a relationship forward, turn by turn.
+                These {inferences.length} values are computed fresh on every slider move using the
+                live temperament compiler equations. Try the Trust &amp; Attachment demo to see how{" "}
+                <code className="text-[10px]">trustChangeRate</code> and{" "}
+                <code className="text-[10px]">attachmentGrowthRate</code> above drive a relationship forward, turn by turn.
               </div>
             </div>
           )}

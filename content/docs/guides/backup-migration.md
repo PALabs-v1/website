@@ -46,4 +46,4 @@ cd backend
 
 The `--force` flag is mandatory to prevent accidental overwrites of existing live agent configs. Once complete, restart the stack to resume conversations exactly where you left off.
 
-> **V4+ Consolidation Target (`#237`, `#252`):** Under Mind-on-a-Chip V4+, backup archives simplify to single-spine **PostgreSQL + `pgvector` + bitemporal** dumps (removing SQLite/Neo4j/Qdrant split exports) protected by **Shamir user-held key custody**. See [V4+ Migration Guide](/docs/guides/migration-v4-plus).
+> **Next-Generation Consolidation:** Under Mind-on-a-Chip V4+, backup archives simplify into single-spine **PostgreSQL + `pgvector` + bitemporal** dumps protected by **split user-held encryption keys** and per-person row isolation. See [V4+ Migration Guide](/docs/guides/migration-v4-plus).

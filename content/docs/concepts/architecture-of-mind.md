@@ -34,12 +34,12 @@ A separate calibration layer tracks how often past confidence predictions matche
 
 ## What This Is Not
 
-This is an engineering decomposition, not a claim about consciousness, biological cognition, or human-equivalent reasoning. "Fast" and "slow" cognition here means latency tiers with different budgets and model-use policies — not a claim about System 1/System 2 psychology. See [ARCHITECTURE.md](https://github.com/PALabs-v1/AI_friend/blob/main/ARCHITECTURE.md) in the repository root for the full mechanism register, including what's explicitly rejected or deferred.
+This is an engineering decomposition, not a claim about consciousness, biological cognition, or human-equivalent reasoning. "Fast" and "slow" cognition here means latency tiers with different budgets and model-use policies — not a claim about human psychology.
 
-## Mind-on-a-Chip V4+ Trajectory (`D-107`, `#230`–`#262`)
+## Next-Generation Mind-on-a-Chip Trajectory
 
-Building directly on the verified Brain V4 harnesses (`D-101`, `D-105`), the locked Mind-on-a-Chip specification partitions this loop across one unified offline/private compute fabric (sealed 32–64 GB 3nm/2nm SoC + optional LAN/direct GPU server):
+Building directly on verified Brain V4 evaluations, the next-generation Mind-on-a-Chip design partitions this cognitive loop across one unified offline/private compute fabric (sealed `32–64 GB` SoC + optional LAN/direct GPU workstation):
 
-- **Role-Split Appraisal (`#233`, `#240`):** `mmBERT-small` (`140M`) handles fast deterministic appraisal while `Qwen3.5-9B` (`Q4_K_M`) / `Qwen3-30B-A3B-Instruct-2507` handle primary synthesis.
-- **Consolidated Bitemporal Spine (`#237`, `#252`):** Single `PostgreSQL + pgvector` persistence (no SQLite fallback) with SubQ centroid/covariance lookup and `app.person_id` RLS.
-- **Three-Timescale Plasticity (`#243`, `#246`, `#247`, `#254`):** `1s–40Hz` affect & `24 fps` RAM-only perceptual gate -> bitemporal retrieval -> overnight circuit-broken rolling `DoRA` adapters, with tools confined inside `Wasmtime/WASI + CaMeL`. See the full [Mind-on-a-Chip Technical Report](/research/mind-on-a-chip).
+- **Role-Split Appraisal:** `mmBERT-small` (`140M`) handles fast deterministic appraisal while `Qwen 3.5 9B` or `Qwen 3 30B MoE` handles primary synthesis.
+- **Consolidated Bitemporal Spine:** Single `PostgreSQL + pgvector` persistence (no SQLite fallback) with cluster centroid/covariance lookup and household row-level isolation.
+- **Three-Timescale Plasticity:** Fast `1s–40Hz` affect & `24 fps` RAM-only perceptual gate -> bitemporal retrieval -> overnight circuit-broken rolling `DoRA` adapters, with external tools confined inside a WebAssembly capability sandbox. See the full [Mind-on-a-Chip Technical Report](/research/mind-on-a-chip).

@@ -52,8 +52,8 @@ export function MetacognitiveAbstentionDemo() {
           Metacognitive Abstention
         </h3>
         <p className="text-xs text-black/45 mt-1 max-w-2xl">
-          1:1 port of <code className="text-[11px]">backend/app/cognitive/calibration.py</code> — the model&apos;s own stated
-          confidence is never trusted directly. It&apos;s discounted by an observed Brier score and mapped to one of five
+          Live implementation of our confidence calibration rule — the model&apos;s own stated
+          confidence is never trusted directly. It is discounted by observed per-domain Brier error and mapped to one of five
           deterministic directives.
         </p>
       </div>

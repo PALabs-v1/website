@@ -92,7 +92,7 @@ export const COMPARISON_DATA: ComparisonRow[] = [
   },
   {
     dimension: "Extensibility & Tool Safety",
-    aiFriend: "Add custom agents in Python or Rust via NATS JetStream; V4+ target (#254) sandboxes tools in Wasmtime/WASI + CaMeL capability taint tracking.",
+    aiFriend: "Extensible via decoupled event-bus modules; planned next-gen execution sandboxes tools in WebAssembly (WASI) + capability data-taint isolation.",
     characterAi: "None. Closed ecosystem.",
     openAiRealtime: "Function calling over active WebSocket session.",
     humeEvi: "Tool use definitions via JSON schema.",
@@ -101,7 +101,7 @@ export const COMPARISON_DATA: ComparisonRow[] = [
   },
   {
     dimension: "Offline & Private Server Equivalence",
-    aiFriend: "Offline SoC and Private Home GPU Server act as one compute fabric (no internet dependency or cloud fallback required).",
+    aiFriend: "Offline silicon and a Private Home GPU Server act as one compute fabric (zero internet dependency or cloud fallback required).",
     characterAi: "Requires active internet and company cloud servers.",
     openAiRealtime: "Requires active internet and proprietary cloud API.",
     humeEvi: "Requires active internet and proprietary cloud API.",
@@ -110,7 +110,7 @@ export const COMPARISON_DATA: ComparisonRow[] = [
   },
   {
     dimension: "Appraisal vs. Synthesis Split",
-    aiFriend: "Decouples fast deterministic appraisal (qwen2.5:3b verified 240/240 D-105; V4+ target: mmBERT-small 140M) from primary synthesis (Qwen3.5-9B / Qwen3-30B-A3B).",
+    aiFriend: "Decouples fast deterministic appraisal (verified 240/240 on Qwen 2.5 3B; planned encoder mmBERT-small) from primary synthesis (Qwen 3.5 9B / Qwen 3 30B MoE).",
     characterAi: "Monolithic prompt-steered cloud chat model.",
     openAiRealtime: "Single black-box multimodal endpoint.",
     humeEvi: "Prosody scoring API paired with external LLM calls.",
@@ -119,7 +119,7 @@ export const COMPARISON_DATA: ComparisonRow[] = [
   },
   {
     dimension: "Multi-Person Household Isolation",
-    aiFriend: "V4+ target (#237, #252): Single PostgreSQL + pgvector store with strict RLS (app.person_id) and Shamir user-held key custody.",
+    aiFriend: "Planned next-gen store consolidates memories in PostgreSQL + pgvector with strict per-person row isolation and split user-held encryption keys.",
     characterAi: "Per-account cloud silos.",
     openAiRealtime: "Caller-managed session IDs in cloud app.",
     humeEvi: "Per-API-key cloud logs.",
@@ -128,7 +128,7 @@ export const COMPARISON_DATA: ComparisonRow[] = [
   },
   {
     dimension: "Sleep-Cycle Weight Plasticity",
-    aiFriend: "V4+ target (#246–#247): Overnight replay-gated rolling DoRA adapters (3-gate check + circuit breaker) over bitemporal memory.",
+    aiFriend: "Planned overnight replay-gated rolling DoRA adapters (3-gate check + automatic rollback circuit breaker) over bitemporal memory.",
     characterAi: "Static weights; prompt window only.",
     openAiRealtime: "Static hosted foundation weights.",
     humeEvi: "Static hosted weights.",
@@ -149,32 +149,32 @@ export interface ArchitectureEvolutionRow {
 export const ARCHITECTURE_EVOLUTION: ArchitectureEvolutionRow[] = [
   {
     layer: "Compute Fabric",
-    publishedPaperHnna: "Single edge robotics node (0.99 W orchestrator + local Llama 3.2 3B)",
-    shippedBrainV4: "Local workstation / Mac / GPU host over loopback NATS JetStream mesh",
-    mindOnAChipTarget: "D-107 Unified Offline/Private Fabric: sealed 32–64 GB SoC + LAN/direct GPU box (zero cloud)",
+    publishedPaperHnna: "Single edge robotics node (0.99 W orchestrator + early Llama 3.2 3B)",
+    shippedBrainV4: "Local workstation / Mac / GPU host over isolated loopback message bus",
+    mindOnAChipTarget: "Unified Offline/Private Fabric: sealed 32–64 GB SoC + LAN/direct GPU box (zero cloud)",
   },
   {
     layer: "Appraisal & Synthesis Models",
-    publishedPaperHnna: "Llama 3.2 3B for both reflexive & deliberative paths (§III.E)",
-    shippedBrainV4: "D-105 empirical pivot: qwen2.5:3b passed 240/240 (llama3.2:3b copied examples in 151/240 turns)",
-    mindOnAChipTarget: "mmBERT-small (140M encoder) appraisal/router + Qwen3.5-9B (Q4_K_M) / Qwen3-30B-A3B",
+    publishedPaperHnna: "Llama 3.2 3B for both reflexive & deliberative paths",
+    shippedBrainV4: "Empirical 240-turn pivot: Qwen 2.5 (3B) passed 240/240 (Llama 3.2 3B copied examples in 151/240 turns)",
+    mindOnAChipTarget: "mmBERT-small (140M encoder) appraisal/router + Qwen 3.5 9B / Qwen 3 30B MoE",
   },
   {
     layer: "Memory & Persistence Spine",
-    publishedPaperHnna: "4 fragmented tiers: Redis + SQLite logs + Qdrant (MRL) + Neo4j (PPR)",
-    shippedBrainV4: "ACT-R + graph/vector consolidation passing ADR-001 (0.91 mean hit@3) & E7 (0.00 obsolete)",
-    mindOnAChipTarget: "#237 Single PostgreSQL + pgvector + bitemporal + SubQ centroid/covariance + app.person_id RLS (no SQLite)",
+    publishedPaperHnna: "4 separate tiers: fast cache, flat logs, semantic vectors, and graph relations",
+    shippedBrainV4: "ACT-R + graph/vector consolidation (0.91 mean hit@3 recall & 0.00 obsolete superseded facts)",
+    mindOnAChipTarget: "Single PostgreSQL + pgvector + bitemporal facts + centroid/covariance lookup + row-level household isolation",
   },
   {
     layer: "Vision & Speech Pipeline",
-    publishedPaperHnna: "Gaze/landmark ToM + whisper.cpp dual-tier + TTS crossfade (§III.B/D)",
-    shippedBrainV4: "SenseVoice + whisper.cpp + GPT-SoVITS 32kHz + appraisal-only vision stub",
-    mindOnAChipTarget: "#241–#243: 24 fps native-RAM perceptual gate + Qwen3-VL-4B, Nemotron 3.5 ASR, Qwen3-TTS/VoxCPM2, LS-EEND",
+    publishedPaperHnna: "Gaze/landmark emotion estimation + dual-tier Whisper + linear audio crossfade",
+    shippedBrainV4: "SenseVoice + whisper.cpp + GPT-SoVITS 32kHz + opt-in visual appraisal",
+    mindOnAChipTarget: "24 fps RAM-only vision gate + Qwen 3-VL 4B, Nemotron 3.5 ASR, Qwen 3-TTS / VoxCPM2 & LS-EEND diarization",
   },
   {
     layer: "Sleep Plasticity & Safety",
-    publishedPaperHnna: "QLoRA Eq. (19) unexercised in v1 experiments; clamped affect modulation",
-    shippedBrainV4: "Tier 0 immutable floor + NATS RBAC + Brier metacognitive abstention",
-    mindOnAChipTarget: "#246–#258: Circuit-broken rolling DoRA adapters (3-gate check) + Wasmtime/WASI + CaMeL + mute LED + Shamir custody",
+    publishedPaperHnna: "Early sleep loss formulation (unexercised in paper experiments); clamped affect ranges",
+    shippedBrainV4: "Immutable constitutional safety boundary + scoped bus ACLs + Brier confidence abstention",
+    mindOnAChipTarget: "Circuit-broken rolling DoRA adapters + WebAssembly/CaMeL tool sandbox + hardware mute LED + Shamir custody",
   },
 ]

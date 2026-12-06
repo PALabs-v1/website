@@ -14,7 +14,7 @@ export function SiteFooter() {
             <li><Link href="/#architecture" className="text-black/60 hover:text-black transition-colors">System Contract</Link></li>
             <li><Link href="/#mesh" className="text-black/60 hover:text-black transition-colors">Cognitive Mesh</Link></li>
             <li><Link href="/showcase" className="text-black/60 hover:text-black transition-colors">Persona Showcase</Link></li>
-            <li><Link href="/roadmap" className="text-black/60 hover:text-black transition-colors">Roadmap (#230–#262)</Link></li>
+            <li><Link href="/roadmap" className="text-black/60 hover:text-black transition-colors">Engineering Roadmap</Link></li>
           </ul>
         </div>
 

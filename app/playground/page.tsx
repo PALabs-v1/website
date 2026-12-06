@@ -71,20 +71,20 @@ export default function PlaygroundPage() {
         <div className="space-y-8">
           <div className="rounded-xl border border-black/[0.08] bg-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-black/60">
             <span>
-              Backend source mapping:{" "}
+              Subsystem scope:{" "}
               <span className="text-black/85 font-semibold">
-                {activeTab === "endocrine" && "backend/app/cognitive/action.py · appraisal.py"}
-                {activeTab === "turn" && "backend/app/cognitive/pipeline.py (7 stages; V4+ adds mmBERT-small + 24 fps RAM gate)"}
-                {activeTab === "memory" && "backend/app/state/memory_store.py (V4 ACT-R -> V4+ Postgres/pgvector + SubQ bitemporal #237)"}
-                {activeTab === "persona" && "backend/app/persona/profile.py · compiler.py (Tier 0/1/2 boundaries)"}
-                {activeTab === "trust" && "backend/app/state/agent_state.py (Marsh trust & Bowlby attachment)"}
-                {activeTab === "metacognition" && "backend/app/cognitive/calibration.py (Brier-discounted abstention)"}
-                {activeTab === "tom" && "backend/app/cognitive/behavior_contracts.py (belief tracking)"}
-                {activeTab === "voice" && "backend/crates/voice-agent (Rust PCM prosody; V4+ targets Qwen3-TTS / VoxCPM2 / LS-EEND)"}
+                {activeTab === "endocrine" && "Neurochemical Sampling Physics (Cortisol, Dopamine & Fatigue modulation)"}
+                {activeTab === "turn" && "7-Stage Cognitive Loop (reflexive barge-in, appraisal split, utility deliberation)"}
+                {activeTab === "memory" && "Episodic + Bitemporal Memory Activation (ACT-R decay + cluster retrieval)"}
+                {activeTab === "persona" && "3-Tier Persona Constitution (Immutable safety floor + temperament compilation)"}
+                {activeTab === "trust" && "Marsh Three-Axis Trust & Bowlby Attachment Curve"}
+                {activeTab === "metacognition" && "Per-Domain Brier Confidence Calibration & Abstention Gates"}
+                {activeTab === "tom" && "Theory of Mind Belief Discrepancy Tracking"}
+                {activeTab === "voice" && "Acoustic Prosody & Physical Sample Crossfade Timing"}
               </span>
             </span>
             <Link href="/research/mind-on-a-chip" className="underline text-black/80 hover:text-black">
-              Mind-on-a-Chip Spec →
+              Mind-on-a-Chip Report →
             </Link>
           </div>
           {activeTab === "endocrine" && <EndocrineSimulator />}

@@ -267,15 +267,14 @@ export const COMPANION_RECIPES: CompanionRecipe[] = [
     category: "Affective Dynamics",
     description: "Your companion experiences real neurochemical fatigue and emotional momentum that shape their conversational tempo and word choices.",
     implementationDetails: [
-      "Cortisol (4500s half-life) lowers LLM temperature for focused, cautious speech when stressed.",
-      "Dopamine (90s half-life) increases Top-P for creative humor and expansive banter.",
-      "Conversational fatigue naturally bounds max response tokens after long late-night sessions.",
+      "Cortisol (4500s half-life) lowers sampling temperature for focused, cautious speech when stressed.",
+      "Dopamine (90s half-life) expands nucleus sampling diversity for creative humor and playful banter.",
+      "Conversational fatigue naturally bounds response length after extended late-night sessions.",
     ],
-    codeSnippet: `# app/cognitive/action.py :: _compute_endocrine_options
-# Temperature narrows with stress; top_p widens with reward -- no cross-coupling
-temperature = clamp(0.9 - cortisol * 0.6, 0.0, 1.0)
-top_p = clamp(0.70 + dopamine * 0.25, 0.0, 1.0)`,
-    targetFiles: ["backend/app/cognitive/action.py", "backend/app/cognitive/appraisal.py"],
+    codeSnippet: `// Endocrine Sampling Modulation
+temperature = clamp(0.90 - cortisol * 0.60, 0.0, 1.0)
+top_p       = clamp(0.70 + dopamine * 0.25, 0.0, 1.0)`,
+    targetFiles: ["Endocrine Regulator"],
   },
   {
     id: "trust-theory-of-mind",
@@ -283,80 +282,75 @@ top_p = clamp(0.70 + dopamine * 0.25, 0.0, 1.0)`,
     category: "Affective Dynamics",
     description: "Your companion tracks what you actually said against what you seem to believe you said, and moves trust along three independent axes instead of one blended score.",
     implementationDetails: [
-      "extract_belief_discrepancies() diffs the conversation's tracked concepts against a running belief model, catching quiet self-contradictions instead of ignoring them.",
-      "update_from_appraisal() moves Marsh's three trust components — benevolence, competence, integrity — independently per turn, so one bad moment doesn't erase months of demonstrated care.",
-      "Bowlby attachment grows on its own slower curve, scaled by interaction_count/100, so intimacy is earned over many conversations rather than assigned on day one.",
+      "Continuously diffs tracked beliefs against live statements to notice contradictions calmly instead of ignoring them.",
+      "Updates Marsh's three trust axes — benevolence, competence, integrity — independently per turn, so one rough exchange doesn't erase months of reliability.",
+      "Attachment bond matures gradually with interaction history rather than snapping high on day one.",
     ],
-    codeSnippet: `# backend/app/state/agent_state.py :: update_from_appraisal
-# Benevolence, competence, integrity move independently -- not one blended "trust" scalar
+    codeSnippet: `// Independent Multi-Axis Trust & Attachment Curve
 trust_benevolence += delta * relationship_impact
-trust_competence  += delta * (0.6 * goal_congruence + 0.4 * relevance)
-attachment        += epsilon * trust * min(1.0, interaction_count / 100)`,
-    targetFiles: ["backend/app/cognitive/tom.py", "backend/app/state/agent_state.py"],
+trust_competence  += delta * (0.6 * goal_fit + 0.4 * relevance)
+attachment        += rate  * trust * min(1.0, interactions / 100)`,
+    targetFiles: ["Appraisal & Trust Engine"],
   },
   {
     id: "metacognitive-abstention",
     title: "3. Metacognitive Honesty & Abstention",
     category: "Affective Dynamics",
-    description: "Your companion doesn't take its own stated confidence at face value — it discounts it against a per-domain Brier-calibrated track record, and will say \"I'm not sure\" instead of guessing in domains where it's been wrong before.",
+    description: "Your companion doesn't take its own stated confidence at face value — it discounts it against a per-domain calibrated track record, and says \"I'm not sure\" instead of guessing.",
     implementationDetails: [
-      "Every prediction's real outcome feeds a running Brier score per domain, so confidence about a movie recommendation and confidence about a medical question calibrate separately.",
-      "Calibrated confidence, not the model's raw stated confidence, is what actually gates the response.",
-      "Four deterministic directives — PROCEED, HEDGE, ASK_CLARIFICATION, VERIFY — map calibrated confidence to a concrete behavior, not a vibe.",
+      "Tracks per-domain accuracy with Brier calibration so casual taste and factual medical claims stay separate.",
+      "Uses calibrated confidence rather than uncalibrated verbal fluency to gate answers.",
+      "Maps certainty cleanly into concrete directives: Proceed, Hedge, Clarify, Verify, or Abstain.",
     ],
-    codeSnippet: `# backend/app/cognitive/calibration.py :: evaluate_directive
+    codeSnippet: `// Per-Domain Brier Confidence Gating
 calibrated = raw_confidence * (1 - 0.5 * min(1.0, brier_score))
-if calibrated >= 0.75: return PROCEED
-if calibrated >= 0.50: return HEDGE
-if calibrated >= 0.30: return ASK_CLARIFICATION
-return VERIFY`,
-    targetFiles: ["backend/app/cognitive/calibration.py"],
+if calibrated >= 0.75 -> PROCEED | >= 0.50 -> HEDGE | >= 0.30 -> CLARIFY | else VERIFY`,
+    targetFiles: ["Metacognitive Calibration"],
   },
   {
     id: "biography-memory-seeding",
-    title: "4. Bitemporal Memory & SubQ Geometric Retrieval",
+    title: "4. Bitemporal Memory & Geometric Retrieval",
     category: "Memory Seeding",
-    description: "Seed lifelong biography, shared history, and values into persistent storage; V4+ consolidates into single PostgreSQL + pgvector + bitemporal RLS (#237) with SubQ centroid/covariance lookup.",
+    description: "Seed lifelong biography, shared history, and values into persistent storage; next-generation consolidation unifies episodic, bitemporal, and cluster retrieval in a single database spine.",
     implementationDetails: [
-      "Seeds personal/biography.md into PostgreSQL pgvector (and Neo4j graph in shipped V4; consolidated into single Postgres+pgvector+bitemporal in V4+ #237).",
-      "ACT-R power-law activation pairs with E7 contradiction supersession (0.00 obsolete fact rate verified).",
-      "Multi-person household deployments isolate per-person memories via strict app.person_id RLS (#252).",
+      "Stores autobiographical facts alongside semantic vector search and time-valid intervals.",
+      "Contradiction supersession guarantees updated life facts cleanly override outdated truths (0.00 stale answer rate).",
+      "Multi-person household mode isolates every member's private timeline at the row level.",
     ],
-    codeSnippet: `# personal/biography.md -> bitemporal facts + SubQ lookup
-# V4+ target (#237): zero SQLite fallback, single PostgreSQL spine
-SELECT fact_id, content, activation_score
-FROM memory_bitemporal WHERE valid_to IS NULL AND person_id = current_setting('app.person_id');`,
-    targetFiles: ["personal/biography.md", "backend/app/state/memory_store.py"],
+    codeSnippet: `// Bitemporal Recall with Row-Level Household Isolation
+SELECT fact_id, content, (act_r_activation + cluster_similarity) AS score
+FROM bitemporal_memories
+WHERE valid_to IS NULL AND person_scope = active_person;`,
+    targetFiles: ["Bitemporal Memory Spine"],
   },
   {
     id: "proactive-presence-outreach",
-    title: "5. Proactive Presence & Circuit-Broken Sleep DoRA",
+    title: "5. Proactive Presence & Circuit-Broken Sleep Plasticity",
     category: "Proactive Presence",
-    description: "Your friend reflects during idle windows, consolidates episodes during sleep passes, and stages overnight DoRA weight adaptation with 3-gate regression checks (#246–#247).",
+    description: "Your friend reflects during idle windows, consolidates salient episodes during sleep passes, and stages overnight weight adaptation guarded by automated safety gates.",
     implementationDetails: [
-      "Subconscious Agent runs background reflection cycles and queues proactive outreach across reconnects.",
-      "Proactive Queue caches up to 5 pending thoughts safely behind Brier calibration and Tier 0 floors.",
-      "V4+ target (#246): replay-gated rolling DoRA (rank 8/16) replaces naive sleep tuning with automated circuit breaking.",
+      "Runs background reflection cycles when idle and queues proactive outreach across reconnects.",
+      "Gates queued thoughts safely behind confidence calibration and constitutional boundaries.",
+      "Overnight replay-gated weight adaptation checks safety, recall, and calibration before any update promotes.",
     ],
-    codeSnippet: `# Reconnect thought delivery & Sleep DoRA gate
-if presence.is_reconnected and proactive_queue.has_pending():
-    thought = proactive_queue.pop_most_relevant()
-    await nats.publish("chat.output", thought)`,
-    targetFiles: ["backend/app/agents/subconscious_agent.py", "backend/app/cognitive/learning.py"],
+    codeSnippet: `// Idle Reflection & Sleep Gate Promotion
+on_idle -> filter_by_saliency(arousal, cortisol) -> stage_sleep_replay()
+promote_adaptation iff pass(ReplayGate, SafetyGate, CalibrationGate)`,
+    targetFiles: ["Subconscious Consolidation"],
   },
   {
     id: "voice-cloned-intimacy",
     title: "6. Full-Duplex Acoustic Rendering & Diarization",
     category: "Voice Cloned Intimacy",
-    description: "Self-hosted neural speech pipeline with physical Rust PCM manipulation; V4 runs GPT-SoVITS + SenseVoice/whisper.cpp while V4+ targets Nemotron 3.5 ASR, Qwen3-TTS / VoxCPM2 & LS-EEND (#241–#242).",
+    description: "Self-hosted neural speech pipeline running locally with physical sample-level pacing, 15 ms crossfade ducking, multi-speaker attribution, and zero cloud audio fallback.",
     implementationDetails: [
-      "Zero cloud voice fallback: pause bias, pitch contours, and 15 ms crossfade ducking execute locally in Rust.",
-      "Fast speculative barge-in classifies speech onset while accurate ASR produces final turns.",
-      "V4+ target (#241–#242): adds LS-EEND multi-speaker diarization and unified SoC / GPU box synthesis routing.",
+      "Pause bias, pitch contours, and click-free barge-in interruption execute directly inside local audio buffers.",
+      "Dual-path listening separates instant speculative turn detection from punctuation-accurate final transcription.",
+      "Multi-speaker diarization routes distinct household voices without external API calls.",
     ],
-    codeSnippet: `// backend/crates/voice-agent :: 15 ms linear crossfade & prosody
-let pause_multiplier = 0.6 + 0.8 * pause_bias;
-// Zero external cloud API egress -- local audio buffers only`,
-    targetFiles: ["backend/crates/voice-agent/", "backend/crates/stt-agent/"],
+    codeSnippet: `// Real-Time Emotional Prosody & Crossfade
+pause_multiplier = 0.6 + 0.8 * pause_bias
+duck_audio_linear(fade_window_ms = 15)  // zero cloud egress`,
+    targetFiles: ["Neural Voice & Listening Engine"],
   },
 ]

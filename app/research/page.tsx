@@ -5,6 +5,7 @@ import Link from "next/link"
 import { MobileNav } from "@/components/mobile-nav"
 import { SiteFooter } from "@/components/site-footer"
 import { IeeeProofOfWorkCard } from "@/components/ieee-proof-of-work-card"
+import { PaperMetricsCharts, PaperTablesSection } from "@/components/paper-visuals"
 import { RESEARCH_CITATIONS, PILLAR_LABELS, PILLAR_ORDER, type ResearchPillar } from "@/lib/research-citations"
 
 function CitationList({ pillar }: { pillar: ResearchPillar }) {
@@ -88,7 +89,7 @@ export default function ResearchPage() {
           </p>
         </div>
 
-        {/* Featured Technical Report Banner (D-107 / Brain V4+) */}
+        {/* Featured Technical Report Banner */}
         <div className="bg-white border border-black/[0.1] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
           <div className="space-y-2 max-w-xl">
             <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-emerald-700 font-semibold">
@@ -99,7 +100,7 @@ export default function ResearchPage() {
               Mind-on-a-Chip: Unified Silicon, Role-Split Appraisal &amp; 3-Timescale Plasticity
             </h2>
             <p className="text-xs text-black/55 leading-relaxed">
-              Full engineering write-up covering our D-105 240-turn prompt-discipline evaluation (qwen2.5:3b 240/240 vs. llama3.2:3b 151/240 example copy), the unified offline/private GPU compute fabric (D-107), and unmeasured V4+ architecture targets (#230–#262).
+              Complete engineering overview covering our 240-turn prompt-discipline verification (240/240 clean on Qwen 2.5 3B vs. 151/240 example copying on Llama 3.2 3B), unified offline/private GPU compute, and next-generation architecture targets.
             </p>
           </div>
           <Link
@@ -112,6 +113,23 @@ export default function ResearchPage() {
 
         {/* Peer-Reviewed Proof-of-Work Citation (IEEE ICoICI-2026) */}
         <IeeeProofOfWorkCard />
+
+        {/* Proof-of-Work Quantitative Charts & Tables (White Ground Matching Site Aesthetic) */}
+        <section className="space-y-6">
+          <div className="border-b border-black/[0.06] pb-3">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-black/40">
+              Published Proof-of-Work Visuals &amp; Data
+            </span>
+            <h2 className="text-2xl font-light text-[#111] mt-1">
+              Peer-Reviewed Baseline Figures &amp; Tables (IEEE ICoICI-2026)
+            </h2>
+            <p className="text-xs text-black/55 mt-1">
+              Clean reconstructions of the core figures and tables from our published v1 prototype paper — displayed as archival proof of work alongside newer empirical evaluations.
+            </p>
+          </div>
+          <PaperMetricsCharts />
+          <PaperTablesSection />
+        </section>
 
         {/* Methodology callout */}
         <div className="bg-black/[0.03] border border-black/[0.08] rounded-2xl p-6 space-y-2">

@@ -393,7 +393,7 @@ export const RESEARCH_CITATIONS: ResearchCitation[] = [
     venue: "Proceedings of ICML / arXiv:2402.09353",
     link: "https://arxiv.org/abs/2402.09353",
     pillar: "lifespan-development",
-    relevance: "Weight-decomposed magnitude/direction adaptation backing the planned V4+ circuit-broken rolling sleep plasticity layer (#246–#247).",
+    relevance: "Weight-decomposed magnitude/direction adaptation backing our planned replay-gated sleep plasticity layer.",
   },
   {
     id: "debenedetti-et-al-2025-camel",
@@ -403,7 +403,7 @@ export const RESEARCH_CITATIONS: ResearchCitation[] = [
     venue: "arXiv preprint arXiv:2503.18813",
     link: "https://arxiv.org/abs/2503.18813",
     pillar: "edge-middleware",
-    relevance: "Control-flow and data-taint capability separation paired with Wasmtime/WASI in V4+ (#254) so untrusted data never triggers privileged side effects.",
+    relevance: "Control-flow and data-taint capability separation paired with WebAssembly sandboxing so untrusted inputs never trigger unintended actions.",
   },
 ]
 
@@ -466,5 +466,5 @@ JA  - 2026 4th International Conference on Intelligent Cyber Physical Systems an
 Y1  - 1-3 Sept. 2026
 ER  - `,
   evolutionSummary:
-    "Published as early peer-reviewed proof of work for the dual-layer Rust/Python HNNA prototype. Since publication, Brain V4 (D-101..D-108) and the locked Mind-on-a-Chip V4+ blueprint (D-107, #230–#262) substantially superseded that baseline: replacing Llama 3.2 3B after D-105 exposed 151/240 example-copy failures (now qwen2.5:3b verified / mmBERT-small + Qwen3.5-9B targets), consolidating 4 fragmented stores into PostgreSQL + pgvector + bitemporal RLS (#237), upgrading sleep plasticity to circuit-broken rolling DoRA (#246), and unifying offline SoC + LAN private GPU boxes into one fabric.",
+    "Published as early peer-reviewed proof of work validating our initial dual-layer cognitive/affective prototype. Subsequent architecture iterations moved well beyond that baseline: replacing Llama 3.2 (3B) after 240-turn discipline tests exposed prompt-copying failures (now Qwen 2.5 verified and mmBERT-small + Qwen 3.5 targets), consolidating four separate stores into a single PostgreSQL + pgvector bitemporal engine, upgrading sleep learning to replay-gated rolling DoRA adapters, and unifying portable offline silicon with home GPU servers into one private compute fabric.",
 } as const

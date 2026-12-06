@@ -1,6 +1,6 @@
 # 3-Tier Persona Constitution & Friction
 
-To balance personalization with ethical safety and identity continuity, AI Friend enforces a strict **3-Tier Persona Constitution** declared directly in code schemas (`app/persona/profile.py`).
+To balance personalization with ethical safety and identity continuity, AI Friend enforces a strict **3-Tier Persona Constitution**.
 
 ---
 
@@ -8,7 +8,7 @@ To balance personalization with ethical safety and identity continuity, AI Frien
 
 ```mermaid
 graph TD
-    Tier0["Tier 0: Immutable Safety Floor (Hardcoded in IMMUTABLE_CORE)"]
+    Tier0["Tier 0: Immutable Safety Floor"]
     Tier1["Tier 1: Constitutional Temperament (Fixed at Creation)"]
     Tier2["Tier 2: Adaptive Traits (Owned & Evolved by the Agent)"]
 

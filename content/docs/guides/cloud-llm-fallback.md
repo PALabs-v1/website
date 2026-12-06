@@ -1,6 +1,6 @@
 # Cloud LLM Fallback (Legacy Opt-In Escape Hatch)
 
-> **Scope Warning (`D-107`):** Under Mind-on-a-Chip (`D-107`), offline silicon (`32–64 GB` SoC) and a user's LAN/direct-linked GPU box form **one unified local-private compute fabric** with zero internet dependency. Cloud LLM fallback is strictly an optional legacy adapter for constrained environments — never part of the default or V4+ private-fabric guarantee.
+> **Scope Warning:** Under our Mind-on-a-Chip design, portable offline silicon (`32–64 GB` SoC) and a user's LAN/direct-linked GPU server form **one unified local-private compute fabric** with zero internet dependency. Cloud LLM fallback is strictly an optional legacy adapter for constrained environments — never part of the default private-fabric guarantee.
 
 ---
 

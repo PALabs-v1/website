@@ -57,9 +57,8 @@ export function TheoryOfMindDemo() {
           Theory of Mind: What You Know vs. What&apos;s True
         </h3>
         <p className="text-xs text-black/45 mt-1 max-w-2xl">
-          The concept tracker below runs the real, deterministic <code className="text-[11px]">update_known_concepts</code> and{" "}
-          <code className="text-[11px]">extract_belief_discrepancies</code> from <code className="text-[11px]">backend/app/cognitive/tom.py</code> —
-          no LLM, just regex and dict diffing. The scripted conversation and &quot;ground truth&quot; are illustrative scenario data.
+          The concept tracker below runs deterministic belief tracking and discrepancy detection —
+          checking statements against prior beliefs with zero guesswork. The scripted conversation and &quot;ground truth&quot; are illustrative scenario data.
         </p>
       </div>
 

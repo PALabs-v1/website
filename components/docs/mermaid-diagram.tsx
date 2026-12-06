@@ -10,21 +10,50 @@ export function MermaidDiagram({ chart }: { chart: string }) {
   useEffect(() => {
     let cancelled = false
 
-    import("mermaid").then(async (mod) => {
-      const mermaid = mod.default
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: "neutral",
-        securityLevel: "strict",
-        fontFamily: '"IBM Plex Sans", sans-serif',
-      })
-      try {
+    import("mermaid")
+      .then(async (mod) => {
+        const mermaid = mod.default
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          securityLevel: "loose",
+          fontFamily: '"IBM Plex Sans", system-ui, sans-serif',
+          themeVariables: {
+            background: "#ffffff",
+            primaryColor: "#fafaf8",
+            primaryTextColor: "#111111",
+            primaryBorderColor: "#d4d4d0",
+            secondaryColor: "#ffffff",
+            secondaryTextColor: "#262626",
+            secondaryBorderColor: "#e5e5e0",
+            tertiaryColor: "#f5f4f0",
+            tertiaryTextColor: "#111111",
+            lineColor: "#525252",
+            textColor: "#111111",
+            mainBkg: "#ffffff",
+            nodeBorder: "#d4d4d0",
+            clusterBkg: "#fafaf8",
+            clusterBorder: "#e5e5e0",
+            edgeLabelBackground: "#ffffff",
+            actorBkg: "#ffffff",
+            actorBorder: "#d4d4d0",
+            actorTextColor: "#111111",
+            actorLineColor: "#a3a3a3",
+            signalColor: "#111111",
+            signalTextColor: "#111111",
+            labelBoxBkgColor: "#ffffff",
+            labelBoxBorderColor: "#d4d4d0",
+            noteBkgColor: "#fafaf8",
+            noteBorderColor: "#d4d4d0",
+            noteTextColor: "#111111",
+          },
+        })
         const { svg: rendered } = await mermaid.render(`mermaid-${rawId}`, chart)
         if (!cancelled) setSvg(rendered)
-      } catch (e) {
+      })
+      .catch((e) => {
         if (!cancelled) setError(e instanceof Error ? e.message : "Failed to render diagram")
-      }
-    })
+      })
 
     return () => {
       cancelled = true
@@ -33,19 +62,19 @@ export function MermaidDiagram({ chart }: { chart: string }) {
 
   if (error) {
     return (
-      <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
-        Diagram failed to render: {error}
+      <div className="mb-4 rounded-2xl border border-black/[0.08] bg-white p-4 text-xs text-black/60">
+        Diagram preview unavailable ({error}).
       </div>
     )
   }
 
   if (!svg) {
-    return <div className="mb-4 h-32 animate-pulse rounded-xl border border-black/[0.07] bg-black/[0.03]" />
+    return <div className="mb-4 h-36 animate-pulse rounded-2xl border border-black/[0.08] bg-white" />
   }
 
   return (
     <div
-      className="mb-4 flex justify-center overflow-x-auto rounded-xl border border-black/[0.07] bg-white p-4 [&_svg]:max-w-full"
+      className="mb-6 flex justify-center overflow-x-auto rounded-2xl border border-black/[0.08] bg-white p-6 shadow-2xs [&_svg]:max-w-full [&_svg]:h-auto"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   )

@@ -68,6 +68,28 @@ describe('Full Website, Docs & Proof-of-Work Rework Integrity', () => {
     }
   })
 
+  test('reader-facing pages & white architecture visuals avoid GitHub issue numbers and internal file paths', () => {
+    const publicAppFiles = walkFiles(path.join(WEBSITE_ROOT, 'app'))
+    const internalPatterns = [/#2[0-9]{2}\b/, /\bD-10[0-9]\b/, /\bADR-001\b/, /\bDECISION_LOG\.md\b/, /tools\/measure\/out/]
+    for (const file of publicAppFiles) {
+      const text = fs.readFileSync(file, 'utf8')
+      for (const p of internalPatterns) {
+        expect(p.test(text), `Internal reference ${p} exposed in public route ${file}`).toBe(false)
+      }
+    }
+
+    const diagramsSource = fs.readFileSync(path.join(WEBSITE_ROOT, 'components/architecture-diagrams.tsx'), 'utf8')
+    expect(diagramsSource).toContain('HybridNeuromodulatoryWorkflowDiagram')
+    expect(diagramsSource).toContain('UnifiedFabricDiagram')
+    expect(diagramsSource).toContain('ThreeTimescalePlasticityDiagram')
+    expect(diagramsSource).toContain('bg-white')
+
+    const visualsSource = fs.readFileSync(path.join(WEBSITE_ROOT, 'components/paper-visuals.tsx'), 'utf8')
+    expect(visualsSource).toContain('PaperMetricsCharts')
+    expect(visualsSource).toContain('PaperTablesSection')
+    expect(visualsSource).toContain('RepoTelemetryCharts')
+  })
+
   test('IEEE_PROOF_OF_WORK carries exact verified ICoICI-2026 citation metadata', () => {
     expect(IEEE_PROOF_OF_WORK.doi).toBe('10.1109/ICoICI69824.2026.11723498')
     expect(IEEE_PROOF_OF_WORK.dates).toBe('1-3 Sept. 2026')

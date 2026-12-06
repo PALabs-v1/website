@@ -207,7 +207,7 @@ export default function ShowcasePage() {
                 </div>
 
                 <div className="pt-3 border-t border-black/[0.05] text-[10px] font-mono text-black/40">
-                  Target files: {recipe.targetFiles.join(", ")}
+                  Subsystem: {recipe.targetFiles.join(", ")}
                 </div>
               </div>
             ))}

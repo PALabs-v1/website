@@ -17,6 +17,7 @@ import { TrustAttachmentVisualizer } from "@/components/trust-attachment-visuali
 import { MemoryActivationVisualizer } from "@/components/memory-activation-visualizer"
 import { BenchmarkPreview } from "@/components/benchmark-preview"
 import { SecurityComplianceGrid } from "@/components/security-compliance-grid"
+import { HybridNeuromodulatoryWorkflowDiagram, UnifiedFabricDiagram } from "@/components/architecture-diagrams"
 import { IEEE_PROOF_OF_WORK } from "@/lib/research-citations"
 import { REPO_URL } from "@/lib/site"
 
@@ -175,17 +176,17 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── ARCHITECTURE CONTRACT STRIP: VERIFIED V4 VS TARGET V4+ ───────── */}
+      {/* ── ARCHITECTURE CONTRACT STRIP: VERIFIED BASELINE VS PLANNED TARGETS ─ */}
       <section className="py-12 px-6 md:px-12 lg:px-20 border-t border-black/[0.06] bg-white/60">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
             <div className="flex items-center justify-between text-[10px] font-mono">
-              <span className="uppercase tracking-widest text-black/45">Brain V2 / V4 · Measured</span>
+              <span className="uppercase tracking-widest text-black/45">Current System · Measured</span>
               <span className="text-emerald-700 font-semibold">● VERIFIED</span>
             </div>
             <div className="text-base font-medium text-[#111]">Empirical Continuity &amp; Discipline</div>
             <p className="text-xs text-black/55 leading-relaxed">
-              ADR-001 lifted recall from 2–4% to 0.69 worst / 0.91 mean hit@3. E7 cut obsolete fact rate 0.67 → 0.00. D-105 verified qwen2.5:3b 240/240 cleanly (vs. llama3.2:3b 151/240 example copy).
+              Semantic memory consolidation lifted multi-turn recall to 0.91 mean hit@3 and cut obsolete answers after user life changes to 0.00. In 240-turn evaluations, Qwen 2.5 (3B) scored 240/240 clean outputs (vs. 151/240 prompt-copy failures on Llama 3.2 3B).
             </p>
             <Link href="/benchmarks" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
               View all measurements →
@@ -194,29 +195,29 @@ export default function LandingPage() {
 
           <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
             <div className="flex items-center justify-between text-[10px] font-mono">
-              <span className="uppercase tracking-widest text-black/45">D-107 Fabric · Target</span>
+              <span className="uppercase tracking-widest text-black/45">Compute Topology · Target</span>
               <span className="text-amber-800 font-semibold">NOT YET MEASURED</span>
             </div>
             <div className="text-base font-medium text-[#111]">Offline Silicon = Private Server</div>
             <p className="text-xs text-black/55 leading-relaxed">
-              Sealed 32–64 GB 3nm/2nm SoC and LAN-linked user GPU box act as one unified local-private compute fabric: mmBERT-small (140M) appraisal + Qwen3.5-9B / Qwen3-30B-A3B synthesis.
+              A sealed 32–64 GB personal device and a LAN-linked private GPU server operate as one unified local-private fabric: lightweight encoder appraisal decoupled from 9B/30B generation.
             </p>
             <Link href="/research/mind-on-a-chip" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
-              Read D-107 spec →
+              Read technical report →
             </Link>
           </div>
 
           <div className="rounded-2xl border border-black/[0.08] bg-white p-5 space-y-2">
             <div className="flex items-center justify-between text-[10px] font-mono">
-              <span className="uppercase tracking-widest text-black/45">Epics #230–#262 · Roadmap</span>
+              <span className="uppercase tracking-widest text-black/45">Next-Gen Core · Roadmap</span>
               <span className="text-amber-800 font-semibold">NOT YET MEASURED</span>
             </div>
-            <div className="text-base font-medium text-[#111]">Postgres Spine, 24 fps Gate &amp; DoRA</div>
+            <div className="text-base font-medium text-[#111]">Consolidated Memory &amp; Safe Plasticity</div>
             <p className="text-xs text-black/55 leading-relaxed">
-              Consolidating storage into single Postgres + pgvector (app.person_id RLS), 24 fps RAM-only vision gate, Wasmtime/WASI + CaMeL sandbox, and circuit-broken rolling DoRA sleep consolidation.
+              Unifies memory in PostgreSQL + pgvector with household row-level isolation, a 24 fps RAM-only vision gate, WebAssembly tool sandboxing, and replay-gated overnight weight adaptation.
             </p>
             <Link href="/roadmap" className="inline-block text-[11px] font-medium text-black underline underline-offset-4 pt-1">
-              Track open epics →
+              Explore engineering roadmap →
             </Link>
           </div>
         </div>
@@ -254,6 +255,8 @@ export default function LandingPage() {
               Step through how raw 16kHz audio moves through the 9-agent asynchronous NATS signal bus from speculative emotion classification to 32kHz neural voice rendering.
             </p>
           </div>
+
+          <HybridNeuromodulatoryWorkflowDiagram />
 
           <CognitiveTurnFlow />
         </div>
@@ -391,6 +394,8 @@ export default function LandingPage() {
             </p>
           </div>
 
+          <UnifiedFabricDiagram />
+
           <SecurityComplianceGrid />
         </div>
       </section>
@@ -414,8 +419,8 @@ export default function LandingPage() {
             Open research.<br />Built in the open.
           </h2>
           <p className="text-sm text-black/50 leading-relaxed">
-            Inspect the Brain V4 verification logs, explore the live mathematical playground,
-            or read the Mind-on-a-Chip V4+ architecture specification — MIT licensed and local-private by design.
+            Explore our empirical verification numbers, interact with the live mathematical playground,
+            or read the Mind-on-a-Chip technical report — MIT licensed and local-private by design.
           </p>
           <div className="flex flex-wrap gap-3 items-center justify-center pt-4">
             <Link

@@ -30,7 +30,7 @@ export default function ComparisonPage() {
             Why AI Friend vs Cloud Assistants
           </h1>
           <p className="text-base text-black/50 leading-relaxed">
-            An objective architectural breakdown comparing our local-first Brain V4 cognitive runtime — and its locked Mind-on-a-Chip V4+ roadmap targets (D-107, #230–#262) — against hosted commercial APIs and cloud character bots.
+            An objective architectural breakdown comparing our local-first Brain V4 cognitive system — and its locked Mind-on-a-Chip next-generation architecture — against hosted commercial APIs and cloud character bots.
           </p>
         </div>
 

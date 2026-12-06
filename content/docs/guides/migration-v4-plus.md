@@ -1,36 +1,34 @@
-# Migrating to Brain V4+ (`#237`, `#246`, `#252`)
+# Migrating to Brain V4+
 
-> **Status:** Planned target specification (`D-107`) — not yet shipped in runtime containers. Track engineering progress on [/roadmap](/roadmap).
+> **Status:** Planned target specification — not yet shipped in runtime builds. Track progress on [/roadmap](/roadmap).
 
-Brain V4 currently runs across four specialized stores (`PostgreSQL + pgvector`, `Neo4j`, `Redis`, `SQLite` state cache) with `QLoRA`-style sleep reflection sketches. Epics `#237`, `#246`, and `#252` define the target consolidation path for Mind-on-a-Chip V4+.
+The current runtime splits persistence across specialized engines (`PostgreSQL + pgvector`, graph relations, ephemeral cache, and local affect state). Our next-generation target consolidates the entire cognitive spine cleanly into a single transactional architecture.
 
----
-
-## 1. Storage Consolidation -> Single `PostgreSQL + pgvector` Spine (`#237`)
-
-* **What Retires:** Fragmented `SQLite` (`state_cache.db`) endocrine state and split vector/graph synchronization across separate `Qdrant` / `Neo4j` engines.
-* **What Replaces It:** One ACID-transactional `PostgreSQL + pgvector` instance holding:
-  * Episodic embeddings paired with ACT-R base activation timestamps.
-  * **SubQ** Gaussian cluster centroids ($\mu_i$) and covariance statistics ($\Sigma_i$).
-  * **Bitemporal validity ranges** `(valid_from, valid_to]` and `(tx_from, tx_to]` so contradiction supersession (`E7`) preserves full audit lineage while guaranteeing `0.00` stale answers.
-
----
-
-## 2. Multi-Person Household Row-Level Security (`#252`)
-
-Shared household silicon enforces hard database-layer tenant separation:
-
-```sql
-ALTER TABLE memory_bitemporal ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY person_isolation ON memory_bitemporal
-  USING (person_id = current_setting('app.person_id')::uuid);
+```mermaid
+flowchart TD
+    Old["4-Store Split: Postgres + Graph + Vector + Local Cache"] -->|"Consolidated Spine"| New["Single PostgreSQL + pgvector + Bitemporal Store"]
+    New --> RLS["Per-Person Row Isolation & User-Held Keys"]
+    New --> DoRA["Gated Overnight DoRA Weight Adaptation"]
 ```
 
-Paired with Shamir user-held key custody so no person's bitemporal memory ledger is readable without their session capability.
+---
+
+## 1. Storage Consolidation -> Single `PostgreSQL + pgvector` Spine
+
+* **What Retires:** Split local SQLite affect state and separate graph/vector synchronization overhead.
+* **What Replaces It:** One ACID-transactional `PostgreSQL + pgvector` spine holding:
+  * Episodic embeddings paired with ACT-R base activation timestamps.
+  * Cluster centroids and covariance statistics for fast geometric memory routing.
+  * **Bitemporal validity ranges** `(valid_from, valid_to]` and `(tx_from, tx_to]` so contradiction supersession preserves complete history while guaranteeing `0.00` stale answers.
 
 ---
 
-## 3. Overnight Plasticity Upgrade -> Rolling `DoRA` (`#246–#247`)
+## 2. Multi-Person Household Row Isolation
 
-Unfiltered sleep fine-tuning is replaced by **Weight-Decomposed Low-Rank Adaptation (`DoRA`)** (`rank 8/16`) gated behind three deterministic automated checks (**Replay Gate**, **Tier 0 Safety Gate**, **Brier Calibration Gate**) plus an automated circuit breaker that rolls back any degraded adapter before wake-up.
+Shared household deployments enforce database-layer tenant separation paired with split user-held encryption keys, ensuring no person's private timeline is readable without their active cryptographic capability.
+
+---
+
+## 3. Overnight Plasticity Upgrade -> Rolling `DoRA`
+
+Unfiltered sleep fine-tuning is replaced by **Weight-Decomposed Low-Rank Adaptation (`DoRA`)** (`rank 8/16`) gated behind three deterministic automated checks (**Replay Gate**, **Constitutional Safety Gate**, **Confidence Calibration Gate**) plus an automated circuit breaker that rolls back any degraded adapter before wake-up.
